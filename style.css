@@ -501,3 +501,13 @@ a.xl:active{transform:scale(.97)}
 .hfl:first-child{border-top:0;padding-top:2px}
 .hfl>b{font-weight:700;color:var(--red);white-space:nowrap}
 .hfl>span{line-height:1.55}
+
+/* 行程內小方塊（每日行程項目第 5 欄）：點開看交通、外連官網 */
+.mbx{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:flex-start}
+.mbx summary,.mbx>a{display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--goldl);color:var(--gold);font-size:14px;font-weight:600;text-decoration:none}
+.mbx summary::-webkit-details-marker{display:none}
+.mbx summary::after{content:' ▾'}
+.mbx details[open]{flex:0 0 100%}
+.mbx details[open] summary::after{content:' ▴'}
+.mbx details>div{margin-top:6px;padding:2px 12px;border:1px solid var(--soft);border-radius:10px;font-size:14px;line-height:1.5}
+.mbx p{margin:8px 0}
