@@ -12,6 +12,11 @@
 - 已完成的項目從本檔刪除，不要累積。
 - 寫完後確認 `git log` 與遠端一致（已推送），本檔內容不要依賴對話紀錄才能看懂。
 
+## 首爾 2/4 PRIA 醫美（2026/12/03，sw v257）未確認
+- 預約時間未定（行程 10:00 為暫定）、中文翻譯、報價。
+- 地鐵／計程車時間與車資是估算，未用地圖服務實查。
+- 診所資料讀自官網英文版 https://www.pria.clinic/en 與 /en/introduction。
+
 ## 工作流程備忘
 - 改 `trips/*.json` 用「精準字串取代」，不要整份 `json.dump`（檔案是手排格式，會造成整份 diff）。
 - 改完一定跑：`python3 -c "import json;json.load(open('trips/XXX.json',encoding='utf-8'))"`，再用 Playwright 開 `python3 -m http.server` 實測（共用 `app.js` 的行程是點 `.dr[data-k]` 展開後才畫出來；京阪是點 `.tk[data-k]`）。
