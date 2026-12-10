@@ -70,6 +70,16 @@ if(nav){
  nav.setAttribute('role','tablist');
  if(di>=0){var ta=$('a[href="#d'+(di+1)+'"]',nav);if(ta){ta.classList.add('hm-today');ta.setAttribute('aria-current','date')}}}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#d"]');if(!a)return;var m=a.getAttribute('href').match(/^#d(\d)$/);if(!m)return;e.preventDefault();showDay(+m[1],a.closest('nav')?true:'force')});
+/* 左右滑動切換日期（手機）：往左滑＝下一天，往右滑＝前一天；橫向位移要夠大且明顯大於直向，避免和捲動、放大衝突 */
+var sx=0,sy=0,st=0,trk=false;
+function curIdx(){for(var k=0;k<dayEls.length;k++)if(!dayEls[k].hidden)return k;return 0}
+var sw=$('main');
+if(sw){sw.addEventListener('touchstart',function(e){if(e.touches.length!==1||e.target.closest('.hm-sheet,.hm-fab,input,.nav')){trk=false;return}trk=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+ sw.addEventListener('touchend',function(e){if(!trk)return;trk=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-st>800)return;
+  if(window.visualViewport&&visualViewport.scale>1.05)return;
+  var k=curIdx(),n=dx<0?k+1:k-1;if(n<0||n>=dayEls.length)return;
+  showDay(n,true);var el=dayEls[n];el.classList.remove('hm-in-l','hm-in-r');void el.offsetWidth;el.classList.add(dx<0?'hm-in-l':'hm-in-r')},{passive:true})}
 var hm=location.hash.match(/^#d(\d)$/);
 showDay(hm?+hm[1]:di>=0?di+1:get('day',0),false);
 if(di>=0&&!hm&&sessionStorage.getItem('hm27-jumped')!==today){sessionStorage.setItem('hm27-jumped',today);setTimeout(function(){showDay(di+1,'force')},300)}
