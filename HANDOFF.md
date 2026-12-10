@@ -12,6 +12,12 @@
 - 已完成的項目從本檔刪除，不要累積。
 - 寫完後確認 `git log` 與遠端一致（已推送），本檔內容不要依賴對話紀錄才能看懂。
 
+## 播磨・淡路自駕「海峽日和。」V2.1（2026/12/10，sw v260）等使用者驗收
+- 依 `harima-f5-v21-materials.zip`（CLAUDE-INTEGRATION.md）新增 `harima.html`＋`theme-harima-v2.css`（原 CSS 每條規則加 `html.harima-theme` 前綴，內容不變）＋`manifest-harima-2027.webmanifest`＋`icon-harima-*.png`（從封面版畫裁正方形）＋`images/harima-2027/`（og.jpg 由封面縮成 1200×675）。內容＝素材包 index.html 原樣，只改圖片路徑、`<head>`（PWA／og／noindex）、頁尾加「備案：京阪」與「檢查更新」、底部註冊 sw.js＋upd.js。
+- `keihan.html` 只在 `<body>` 後加一條 `#kh-backup` 備案提示連到 harima.html，京阪內容與 `trips/keihan-2027.json` 都沒動（京阪公開頁的飯店仍是已取消的舊資料，未處理）。
+- 頁面公開了四間飯店房價與總額 ¥32,113（素材包範本原本就有）；README 隱私原則寫「金額不放」，待使用者確認是否保留。
+- 在 PR 分支等使用者看截圖後才合併到 main。未測：iPhone Safari 實機、加入主畫面。
+
 ## 東京住宿改 Vessel Inn（2026/12/07，sw v259）
 - 淺草橋海茵娜（樂天 12/7 自動取消）全部改成 Vessel Inn 淺草筑波快線 7/5–7/7（4 間：單人 2、雙床 2，14:00 入住）；`trips/tokyo-2027.json` 的飯店卡、行程、日語叫車句、`kop`、待辦都已改，行程的「淺草橋站」改「淺草站」，羽田車程改約 50 分。全住東京方案 7/2–7/7 五晚連住 Vessel Inn。
 - 未動：橫濱 Capsule Plus 7/4（樂天尚未寄取消信，等使用者確認）；露營車頁 `campervan.html` 沒有寫淺草橋，沒改。
