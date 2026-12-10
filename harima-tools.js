@@ -58,7 +58,7 @@ var nav=$('nav.nav');
 /* 大綱（#d0）：全程路線圖＋航班，放在 DAY 1 前面 */
 var ov=document.createElement('div');ov.className='hm-ov';ov.id='d0';
 var intro=$('section.intro'),tix=$('.tickets');
-if(nav&&intro){intro.parentNode.insertBefore(nav,intro);intro.parentNode.insertBefore(ov,intro);var mp=document.createElement('figure');mp.className='hm-map';mp.innerHTML='<a href="images/harima-2027/route-map.webp" target="_blank" rel="noopener" aria-label="放大總路線圖"><img src="images/harima-2027/route-map.webp" width="1672" height="941" alt="海峽日和。總路線圖：關西機場→赤穗→坂越→龍野→姬路→明石→舞子→淡路島→神戶→灘五鄉→關西機場"></a><figcaption class="muted">總路線圖・點圖可放大（示意圖，非精確地圖）</figcaption>';ov.appendChild(mp);var rb=$('.routebox',intro);if(rb)rb.remove();ov.appendChild(intro);if(tix)ov.appendChild(tix);
+if(nav&&intro){intro.parentNode.insertBefore(nav,intro);intro.parentNode.insertBefore(ov,intro);var mp=document.createElement('figure');mp.className='hm-map';mp.innerHTML='<a href="images/harima-2027/route-map-v2.webp" target="_blank" rel="noopener" aria-label="放大總路線圖"><img src="images/harima-2027/route-map-v2.webp" width="1672" height="941" alt="海峽日和。總路線圖：關西機場→赤穗→坂越→龍野→姬路→明石→舞子→淡路島→神戶→灘五鄉→關西機場"></a><figcaption class="muted">總路線圖・點圖可放大（示意圖，非精確地圖）</figcaption>';ov.appendChild(mp);var rb=$('.routebox',intro);if(rb)rb.remove();ov.appendChild(intro);if(tix)ov.appendChild(tix);
  var oa=document.createElement('a');oa.href='#d0';oa.innerHTML='大綱<br>9/9–13';nav.insertBefore(oa,nav.firstChild)}
 var dayEls=[ov].concat($$('article.day'));
 function showDay(n,scroll){n=Math.max(0,Math.min(dayEls.length-1,isNaN(+n)?0:+n));
