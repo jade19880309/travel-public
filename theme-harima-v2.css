@@ -89,3 +89,11 @@ html.harima-theme .hm-hl small{font:13px/1.4 sans-serif;color:#6b7470}
 @media(max-width:650px){html.harima-theme .hm-hl{margin:0 18px 28px;padding:16px 16px}html.harima-theme .hm-hl a{grid-template-columns:74px 1fr;gap:4px 8px}html.harima-theme .hm-hl small{grid-column:2}html.harima-theme .hm-hl b{font-size:16px}}
 /* 飯店照片在住宿卡內 */
 html.harima-theme .hotel .hm-ph-h{margin:12px 0 4px}
+
+/* 多張照片左右箭頭（電腦版／滑鼠） */
+html.harima-theme .hm-phw{position:relative}
+html.harima-theme .hm-pha{display:none;position:absolute;top:calc(50% - 22px);width:40px;height:40px;border-radius:50%;border:1px solid #c6bca5;background:#fff9e9ee;color:#263e42;font:700 26px/36px Georgia,serif;cursor:pointer;box-shadow:0 2px 8px #0003;z-index:2;padding:0}
+html.harima-theme .hm-pha:hover{background:#ae543e;color:#fff5df}
+html.harima-theme .hm-pha-prev{left:6px}html.harima-theme .hm-pha-next{right:6px}
+html.harima-theme .hm-at-s .hm-pha-prev,html.harima-theme .hm-at-e .hm-pha-next{visibility:hidden}
+@media(hover:hover) and (pointer:fine){html.harima-theme .hm-pha{display:block}}
