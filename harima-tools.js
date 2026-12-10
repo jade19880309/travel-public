@@ -57,6 +57,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-hm-p
  show(L.map(function(x,k){return '<figure class="hm-big-ph"'+(k===i?' id="hmphcur"':'')+'><img src="'+PB+x[0]+'" alt="'+esc(x[1])+'" width="'+x[2]+'" height="'+x[3]+'"><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join(''));
  var c=document.getElementById('hmphcur');if(c&&i>0)c.scrollIntoView({block:'start'})});
 
+/* 多張照片：電腦版加左右箭頭（沒有觸控也能換張） */
+$$('.hm-ph-m').forEach(function(r){var w=document.createElement('div');w.className='hm-phw';r.parentNode.insertBefore(w,r);w.appendChild(r);['prev','next'].forEach(function(k){var b=document.createElement('button');b.type='button';b.className='hm-pha hm-pha-'+k;b.setAttribute('aria-label',k==='prev'?'上一張':'下一張');b.textContent=k==='prev'?'‹':'›';b.addEventListener('click',function(){var it=r.querySelector('.hm-phi');var d=it?it.getBoundingClientRect().width+8:r.clientWidth;r.scrollBy({left:k==='prev'?-d:d,behavior:'smooth'})});w.appendChild(b)});function upd(){w.classList.toggle('hm-at-s',r.scrollLeft<4);w.classList.toggle('hm-at-e',r.scrollLeft+r.clientWidth>=r.scrollWidth-4)}r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd()});
+
 /* ---------- 登機證：點了看航班動態 ---------- */
 $$('.tickets .ticket').forEach(function(t){var m=t.textContent.match(/AK17[67]/);if(!m)return;
  var a=document.createElement('a');a.className='hm-fs';a.href='https://www.trip.com/flights/status-'+FLIGHTS[m[0]]+'/';a.target='_blank';a.rel='noopener';a.textContent='航班動態';
