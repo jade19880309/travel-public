@@ -12,10 +12,11 @@
 - 已完成的項目從本檔刪除，不要累積。
 - 寫完後確認 `git log` 與遠端一致（已推送），本檔內容不要依賴對話紀錄才能看懂。
 
-## 播磨・淡路自駕「海峽日和。」V2.1（2026/12/10，sw v261）等使用者驗收
+## 播磨・淡路自駕「海峽日和。」V2.1（2026/12/10，sw v262）等使用者驗收
 - 依 `harima-f5-v21-materials.zip`（CLAUDE-INTEGRATION.md）新增 `harima.html`＋`theme-harima-v2.css`（原 CSS 每條規則加 `html.harima-theme` 前綴，內容不變）＋`manifest-harima-2027.webmanifest`＋`icon-harima-*.png`（從封面版畫裁正方形）＋`images/harima-2027/`（og.jpg 由封面縮成 1200×675）。內容＝素材包 index.html 原樣，只改圖片路徑、`<head>`（PWA／og／noindex）、頁尾加「備案：京阪」與「檢查更新」、底部註冊 sw.js＋upd.js。
 - `keihan.html` 只在 `<body>` 後加一條 `#kh-backup` 備案提示連到 harima.html，京阪內容與 `trips/keihan-2027.json` 都沒動（京阪公開頁的飯店仍是已取消的舊資料，未處理）。
 - 使用者決定（2026/12/10）：公開頁不放飯店房價與住宿總額，已拿掉（sw v261）；停車費估價保留。
+- 旅の手帖（sw v262，使用者要求「參考之前常用功能」）：新檔 `harima-tools.js`（CSS 在 `theme-harima-v2.css` 最末段，同樣限定作用域）。功能：倒數／旅途中自動跳到當天並在日期列標 TODAY（以日本時間）、5 地天氣（Open-Meteo，存 localStorage `hm27-wx`）、登機證加航班動態連結（trip.com）、房卡加日文名稱＋地址＋電話＋「給人看」大字卡（含日語朗讀）、出發前／隨身清單（`hm27-todo`）、自駕提示、字體大小（`hm27-fsz`）、檢查更新、回到最上。飯店地址電話取自 TOB（不含訂單號與付款）。**使用者說常見日語與匯率換算不要**，不要再加。
 - 在 PR 分支等使用者看截圖後才合併到 main。未測：iPhone Safari 實機、加入主畫面。
 
 ## 東京住宿改 Vessel Inn（2026/12/07，sw v259）
