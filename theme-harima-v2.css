@@ -87,3 +87,5 @@ html.harima-theme .hm-hl-d{font:700 14px/1.4 sans-serif;color:#ae543e}
 html.harima-theme .hm-hl b{font-size:17px;line-height:1.45}
 html.harima-theme .hm-hl small{font:13px/1.4 sans-serif;color:#6b7470}
 @media(max-width:650px){html.harima-theme .hm-hl{margin:0 18px 28px;padding:16px 16px}html.harima-theme .hm-hl a{grid-template-columns:74px 1fr;gap:4px 8px}html.harima-theme .hm-hl small{grid-column:2}html.harima-theme .hm-hl b{font-size:16px}}
+/* 飯店照片在住宿卡內 */
+html.harima-theme .hotel .hm-ph-h{margin:12px 0 4px}
