@@ -126,3 +126,13 @@ html.harima-theme .hm-zoom img{max-width:100vw;max-height:100vh;width:auto;heigh
 html.harima-theme .hm-zx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff9e9;color:#263e42;font:700 26px/44px sans-serif;cursor:pointer;box-shadow:0 2px 8px #0005}
 html.harima-theme .hm-zhint{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000a;color:#fff5df;font:13px/1.6 sans-serif;padding:4px 12px;border-radius:14px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 html.harima-theme .hm-zoom.hm-zfresh .hm-zhint{opacity:1}
+
+/* 營業時間與每日注意事項 */
+html.harima-theme .entry small .hm-hr{display:block;margin-top:3px;font-size:12.5px;color:#54746d}
+html.harima-theme .entry small .hm-hr:before{content:'營業 ';font-weight:700;color:#ae543e}
+html.harima-theme .entry small .hm-tk{display:block;margin-top:2px;font-size:12.5px;color:#54746d}
+html.harima-theme .entry small .hm-tk:before{content:'門票 ';font-weight:700;color:#ae543e}
+html.harima-theme .hm-notes{margin-top:14px;padding:14px 16px;background:#fff9e9;border:1px solid #b8a88a;border-left:5px solid #ae543e}
+html.harima-theme .hm-notes .kicker{margin-bottom:6px}
+html.harima-theme .hm-notes ul{margin:0;padding-left:1.2em;font:14px/1.65 sans-serif}
+html.harima-theme .hm-notes li+li{margin-top:5px}
