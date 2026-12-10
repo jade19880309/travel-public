@@ -127,4 +127,42 @@ fsz(Math.min(2,+get('fsz',0)||0));
 fb.addEventListener('click',function(){fsz((cur+1)%3)});
 top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 var tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){top.hidden=window.scrollY<900;tk=false})},{passive:true});
+/* ---------- 地圖檢視器：點地圖全螢幕開原圖；手機雙指放大、單指拖曳、點兩下放大／還原、點一下返回；電腦滾輪放大、點一下返回 ---------- */
+(function(){
+var zv=document.createElement('div');zv.className='hm-zoom';zv.hidden=true;
+zv.innerHTML='<img alt=""><button type="button" class="hm-zx" aria-label="返回">×</button><div class="hm-zhint">雙指放大・點一下返回</div>';
+document.body.appendChild(zv);
+var zi=zv.querySelector('img'),s=1,tx=0,ty=0,pts={},start=null,moved=false,lastTap=0,tapT=null;
+function apply(){zi.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'}
+function clamp(){if(s<=1){s=1;tx=0;ty=0;return}var w=zi.offsetWidth*s,h=zi.offsetHeight*s,mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))}
+function open(src,alt){zi.src=src;zi.alt=alt||'';s=1;tx=0;ty=0;apply();zv.hidden=false;H.classList.add('hm-lock');zv.classList.add('hm-zfresh');setTimeout(function(){zv.classList.remove('hm-zfresh')},2200)}
+function close(){zv.hidden=true;H.classList.remove('hm-lock');zi.removeAttribute('src')}
+function zoomAt(cx,cy,ns){ns=Math.max(1,Math.min(5,ns));var ox=cx-innerWidth/2,oy=cy-innerHeight/2;tx=ox-(ox-tx)*ns/s;ty=oy-(oy-ty)*ns/s;s=ns;clamp();apply()}
+document.addEventListener('click',function(e){var a=e.target.closest('.hm-rmap a,.hm-map a');if(!a)return;e.preventDefault();var im=a.querySelector('img');open(a.getAttribute('href'),im&&im.alt)});
+zv.addEventListener('click',function(e){if(e.target.closest('.hm-zx')){close();return}if(e.pointerType==='touch'||e.detail===0)return;if(!moved)close()});
+zv.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,s*(e.deltaY<0?1.2:1/1.2))},{passive:false});
+var md=null;
+zv.addEventListener('mousedown',function(e){if(e.button)return;md={x:e.clientX,y:e.clientY,tx:tx,ty:ty};moved=false;e.preventDefault()});
+window.addEventListener('mousemove',function(e){if(!md||zv.hidden)return;var dx=e.clientX-md.x,dy=e.clientY-md.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(s>1){tx=md.tx+dx;ty=md.ty+dy;clamp();apply()}});
+window.addEventListener('mouseup',function(){md=null});
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+zv.addEventListener('touchstart',function(e){e.preventDefault();for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];pts[t.identifier]={x:t.clientX,y:t.clientY}}
+ var k=Object.keys(pts);if(k.length===1){start={x:pts[k[0]].x,y:pts[k[0]].y,tx:tx,ty:ty,t:Date.now()};moved=false}
+ else if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:dist(a,b),s:s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,tx:tx,ty:ty};moved=true}},{passive:false});
+zv.addEventListener('touchmove',function(e){e.preventDefault();for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(pts[t.identifier])pts[t.identifier]={x:t.clientX,y:t.clientY}}
+ var k=Object.keys(pts);if(!start)return;
+ if(k.length>=2&&start.d){var a=pts[k[0]],b=pts[k[1]],cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,ns=Math.max(1,Math.min(5,start.s*dist(a,b)/start.d)),ox=start.cx-innerWidth/2,oy=start.cy-innerHeight/2;
+  s=ns;tx=ox-(ox-start.tx)*ns/start.s+(cx-start.cx);ty=oy-(oy-start.ty)*ns/start.s+(cy-start.cy);clamp();apply()}
+ else if(k.length===1&&start.t){var p=pts[k[0]],dx=p.x-start.x,dy=p.y-start.y;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;if(s>1){tx=start.tx+dx;ty=start.ty+dy;clamp();apply()}}},{passive:false});
+zv.addEventListener('touchend',function(e){e.preventDefault();var single=Object.keys(pts).length===1&&start&&start.t&&!moved&&Date.now()-start.t<300,tp=e.changedTouches[0];
+ for(var i=0;i<e.changedTouches.length;i++)delete pts[e.changedTouches[i].identifier];
+ var k=Object.keys(pts);if(k.length===1){start={x:pts[k[0]].x,y:pts[k[0]].y,tx:tx,ty:ty,t:0}}else if(!k.length)start=null;
+ if(!single)return;
+ if(tp&&e.target.closest&&e.target.closest('.hm-zx')){close();return}
+ var now=Date.now();
+ if(now-lastTap<300){clearTimeout(tapT);lastTap=0;if(s>1){s=1;tx=0;ty=0;apply()}else zoomAt(tp.clientX,tp.clientY,2.5);return}
+ lastTap=now;tapT=setTimeout(function(){lastTap=0;close()},300)},{passive:false});
+zv.addEventListener('touchcancel',function(){pts={};start=null});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!zv.hidden)close()});
+})();
 })();
