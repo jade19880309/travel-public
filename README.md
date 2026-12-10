@@ -8,6 +8,7 @@
 - 東京：`https://jade19880309.github.io/travel-public/tokyo.html`（四套行程方案可切換；分享用這個網址）
 - 露營車行程提案（PLAN A-1，給業者確認路線與車宿用）：`https://jade19880309.github.io/travel-public/campervan.html`（**獨立單檔頁面**：內容、樣式、程式與內嵌的路線圖、車宿地圖（圖片）都寫在 `campervan.html` 裡，不使用 `app.js`、`style.css`；**不放進 `trips/index.json`**，只從東京「方案一 露營車」的方案說明（`trips/tokyo-2027.json` 的 `plans[rv].desc`）連過來；已加 `noindex`）
 - 京阪（兩人旅）：`https://jade19880309.github.io/travel-public/keihan.html`（**獨立版型**：版面、樣式、程式都寫在 `keihan.html` 裡，只讀 `trips/keihan-2027.json`，不使用 `app.js`、`style.css`；**刻意不放進 `trips/index.json`**，總覽不會列出，只從私人訂單頁連過來；不顯示倒數。每天可有 `choice`（當日選項），預算會跟著選項自動加總）
+- 播磨・淡路自駕（兩人旅，**2027/9/9–9/13 主行程**，PLAN F-5）：`https://jade19880309.github.io/travel-public/harima.html`（「海峽日和。」V2.1 昭和浪漫×日本版畫・無人物版；**獨立靜態頁**，不使用 `app.js`、`style.css`、`trips/*.json`；樣式 `theme-harima-v2.css` 全部限定 `html.harima-theme`；圖在 `images/harima-2027/`（六張無人物版畫 WebP＋路線示意 SVG），原始 PNG 備份在 `backups/harima-2027-original-art/`（不進快取）；不放進 `trips/index.json`。京阪頁改為備案，只在 `keihan.html` 最上方加一條「備案行程」連結）
 - `index.html`、`hk.html`、`tokyo.html`：各旅程的入口頁（名稱、圖示、主題寫死在網頁開頭，才能正確「加入主畫面」）
 - `style.css`：共用樣式；`app.js`：依旅程資料畫出所有區塊
 - `trips/<旅程代號>.json`：一個旅程的全部內容（封面、換算幣別、航班、住宿、每日行程、美食、待辦、語句、注意事項）

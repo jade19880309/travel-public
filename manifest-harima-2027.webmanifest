@@ -1,0 +1,30 @@
+{
+  "name": "海峽日和。｜播磨・淡路雙人旅",
+  "short_name": "海峽日和",
+  "lang": "zh-Hant",
+  "id": "./harima.html",
+  "start_url": "./harima.html",
+  "scope": "./harima.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e9e1d0",
+  "theme_color": "#263e42",
+  "icons": [
+    {
+      "src": "icon-harima-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-harima-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-harima-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
