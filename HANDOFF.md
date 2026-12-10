@@ -12,12 +12,12 @@
 - 已完成的項目從本檔刪除，不要累積。
 - 寫完後確認 `git log` 與遠端一致（已推送），本檔內容不要依賴對話紀錄才能看懂。
 
-## 播磨・淡路自駕「海峽日和。」V2.1（2026/12/10，sw v268）已發布
+## 播磨・淡路自駕「海峽日和。」V2.1（2026/12/10，sw v269）已發布
 - 依 `harima-f5-v21-materials.zip`（CLAUDE-INTEGRATION.md）新增 `harima.html`＋`theme-harima-v2.css`（原 CSS 每條規則加 `html.harima-theme` 前綴，內容不變）＋`manifest-harima-2027.webmanifest`＋`icon-harima-*.png`（從封面版畫裁正方形）＋`images/harima-2027/`（og.jpg 由封面縮成 1200×675）。內容＝素材包 index.html 原樣，只改圖片路徑、`<head>`（PWA／og／noindex）、頁尾加「備案：京阪」與「檢查更新」、底部註冊 sw.js＋upd.js。
 - v266（使用者指定）：改成分頁式，日期列 `總覽｜DAY 1–5` 一次只顯示一頁（`showDay()`，網址 `#d0`–`#d5`，記住上次看的頁 `hm27-day`，旅途中預設當天）。總覽 `#d0`＝使用者提供的總路線圖 `images/harima-2027/route-map-v2.webp`（原圖 PNG 在 backups；v2 為使用者重給、無 PLAN F-5 字樣的版本）＋原 intro 文字＋航班票；intro 的 route-0.svg 方塊已移除。
 - v267（使用者指定「簡單易讀」）：日期列第一格叫「總覽」（不寫大綱、不寫日期）；每日路線示意 SVG 拿掉（route-1～5 已刪，只留路線文字＋Google Maps 導航）；地點連結一律紅色圖釘 `a.hm-pin`、不用 ↗ 箭頭；手機（≤650px）今日行程排在路線／美食／住宿前面，字級重排在 theme 最末段。
 - v268：手機左右滑動切換分頁（`main` 上 touchstart/touchend，橫移 ≥60px 且明顯大於直移、800ms 內、未放大時才切；左滑下一頁）。
-- **景點實景照片未完成**：使用者給的「海峽日和-景點照片來源包」只有 32 個景點的 Commons 搜尋連結（CSV），沒有照片檔；指令要求只用 Wikimedia Commons 可再利用授權或官方明確授權照片、保留署名與授權連結、WebP 寬 1200、依 DAY 分資料夾、不得用生成圖。此沙盒連不到 commons.wikimedia.org／upload.wikimedia.org；已建立個人環境「2027 travel sites」（允許這兩個網站），要在該環境開新工作階段才能下載。
+- v269 景點實景照片：使用者 2026/12/10 直接提供 34 張（`景點照片.zip`，無檔名、無作者與授權資訊；授權未查證，使用者決定使用）。依畫面辨識對應到行程項目，轉 WebP 寬 ≤1000 放 `images/harima-2027/photos/d<天>-<代號>.webp`，對照表 `PH` 在 `harima-tools.js`（鍵＝`天|行程項目名稱`），已加入 sw CORE。不確定的對應：`d2-okufuji`（酒樽外觀，推定奧藤酒造）、`d5-hakutsuru-2`（白壁酒藏外觀，推定白鶴資料館）。先前的 Commons 來源包與「2027 travel sites」環境不再需要。
 - `keihan.html` 只在 `<body>` 後加一條 `#kh-backup` 備案提示連到 harima.html，京阪內容與 `trips/keihan-2027.json` 都沒動（京阪公開頁的飯店仍是已取消的舊資料，未處理）。
 - 使用者決定（2026/12/10）：公開頁不放飯店房價與住宿總額，已拿掉（sw v261）；停車費估價保留。
 - 旅の手帖（sw v262，使用者要求「參考之前常用功能」）：新檔 `harima-tools.js`（CSS 在 `theme-harima-v2.css` 最末段，同樣限定作用域）。功能：旅途中自動跳到當天並在日期列標 TODAY（以日本時間）、5 地天氣（Open-Meteo，存 localStorage `hm27-wx`）、登機證加航班動態連結（trip.com）、房卡加日文名稱＋地址＋電話＋「給人看」大字卡（含日語朗讀）；右側懸浮按鈕（v264）：↑最上（捲動 900px 後出現）、字（點一下循環 標準／大／特大，存 `hm27-fsz`）、↻更新（`data-upd`）。v265 依使用者「目前專注在行程」：倒數＋天氣移到封面正下方（`.hm-kit`），出發前清單、自駕提示、頁尾注意事項都拿掉，頁面不再出現「PLAN F-5」（封面改 2027.09.09 — 09.13、頁尾「海峽日和。2027」）。飯店地址電話取自 TOB（不含訂單號與付款）。**使用者說常見日語與匯率換算不要**，不要再加。
