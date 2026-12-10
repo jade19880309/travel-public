@@ -23,6 +23,7 @@
 - v274：多張照片在電腦版（hover:hover＋pointer:fine）加左右箭頭 `.hm-pha`，頭尾自動隱藏。
 - v275：住宿卡說明 `<small>` 改成條列 `ul.hm-hli`（房型／入住・退房／設施／停車，小標籤樣式）。
 - v276：電腦版（≥900px）行程照片改兩張一排縮圖、daygrid 1fr/1.15fr、總覽住宿清單與登機證同寬。
+- v278：DAY 2–5「今日の道」加入使用者定稿的和紙底圖路線圖（`images/harima-2027/route-maps/day0N.webp` 顯示、點開 `day0N.png` 原圖；1920×1080 不裁切，`.hm-rmap`）。DAY 1 與總覽不放。
 - v269 景點實景照片：使用者 2026/12/10 直接提供 34 張（`景點照片.zip`，無檔名、無作者與授權資訊；授權未查證，使用者決定使用）。依畫面辨識對應到行程項目，轉 WebP 寬 ≤1000 放 `images/harima-2027/photos/d<天>-<代號>.webp`，對照表 `PH` 在 `harima-tools.js`（鍵＝`天|行程項目名稱`），已加入 sw CORE。不確定的對應：`d2-okufuji`（酒樽外觀，推定奧藤酒造）、`d5-hakutsuru-2`（白壁酒藏外觀，推定白鶴資料館）。先前的 Commons 來源包與「2027 travel sites」環境不再需要。
 - `keihan.html` 只在 `<body>` 後加一條 `#kh-backup` 備案提示連到 harima.html，京阪內容與 `trips/keihan-2027.json` 都沒動（京阪公開頁的飯店仍是已取消的舊資料，未處理）。
 - 使用者決定（2026/12/10）：公開頁不放飯店房價與住宿總額，已拿掉（sw v261）；停車費估價保留。
