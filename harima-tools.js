@@ -47,7 +47,7 @@ $$('.day .hotel').slice(0,4).forEach(function(c,i){var x=HOTELS[i];if(!x)return;
 
 /* ---------- 登機證：點了看航班動態 ---------- */
 $$('.tickets .ticket').forEach(function(t){var m=t.textContent.match(/AK17[67]/);if(!m)return;
- var a=document.createElement('a');a.className='hm-fs';a.href='https://www.trip.com/flights/status-'+FLIGHTS[m[0]]+'/';a.target='_blank';a.rel='noopener';a.textContent='航班動態 ↗';
+ var a=document.createElement('a');a.className='hm-fs';a.href='https://www.trip.com/flights/status-'+FLIGHTS[m[0]]+'/';a.target='_blank';a.rel='noopener';a.textContent='航班動態';
  t.firstElementChild.appendChild(a)});
 
 /* ---------- 日期：倒數、今天 ---------- */
@@ -55,11 +55,11 @@ function tokyoDate(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().
 var today=tokyoDate(),di=DAYS.indexOf(today);
 var nav=$('nav.nav');
 /* 日期切換：一次只顯示一天（點日期列切換，不用整頁捲動）。預設：網址 #dN → 旅途中的今天 → 上次看的那天 → DAY 1 */
-/* 大綱（#d0）：全程路線圖＋航班，放在 DAY 1 前面 */
+/* 總覽（#d0）：全程路線圖＋航班，放在 DAY 1 前面 */
 var ov=document.createElement('div');ov.className='hm-ov';ov.id='d0';
 var intro=$('section.intro'),tix=$('.tickets');
 if(nav&&intro){intro.parentNode.insertBefore(nav,intro);intro.parentNode.insertBefore(ov,intro);var mp=document.createElement('figure');mp.className='hm-map';mp.innerHTML='<a href="images/harima-2027/route-map-v2.webp" target="_blank" rel="noopener" aria-label="放大總路線圖"><img src="images/harima-2027/route-map-v2.webp" width="1672" height="941" alt="海峽日和。總路線圖：關西機場→赤穗→坂越→龍野→姬路→明石→舞子→淡路島→神戶→灘五鄉→關西機場"></a><figcaption class="muted">總路線圖・點圖可放大（示意圖，非精確地圖）</figcaption>';ov.appendChild(mp);var rb=$('.routebox',intro);if(rb)rb.remove();ov.appendChild(intro);if(tix)ov.appendChild(tix);
- var oa=document.createElement('a');oa.href='#d0';oa.innerHTML='大綱<br>9/9–13';nav.insertBefore(oa,nav.firstChild)}
+ var oa=document.createElement('a');oa.href='#d0';oa.innerHTML='總覽';nav.insertBefore(oa,nav.firstChild)}
 var dayEls=[ov].concat($$('article.day'));
 function showDay(n,scroll){n=Math.max(0,Math.min(dayEls.length-1,isNaN(+n)?0:+n));
  dayEls.forEach(function(el,k){el.hidden=k!==n});
@@ -84,7 +84,7 @@ function countdown(){
 var kit=document.createElement('section');kit.className='hm-kit';kit.id='kit';
 kit.setAttribute('aria-label','倒數與天氣');
 kit.innerHTML=
- '<div class="hm-card hm-cd"><div class="kicker">出発まで / COUNTDOWN</div><div class="hm-cdv">'+countdown()+'</div><p class="muted">以日本時間計算・旅途中打開會自動跳到當天</p></div>'+
+ '<div class="hm-card hm-cd"><div class="kicker">出発まで / COUNTDOWN</div><div class="hm-cdv">'+countdown()+'</div></div>'+
  '<div class="hm-card"><div class="kicker">天気 / WEATHER</div><div class="hm-wx" id="hmwx"><p class="muted">讀取中…</p></div><p class="muted" id="hmwxn"></p></div>';
 var hero=$('section.hero');hero.parentNode.insertBefore(kit,hero.nextSibling);
 
