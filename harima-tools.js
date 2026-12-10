@@ -54,10 +54,25 @@ $$('.tickets .ticket').forEach(function(t){var m=t.textContent.match(/AK17[67]/)
 function tokyoDate(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
 var today=tokyoDate(),di=DAYS.indexOf(today);
 var nav=$('nav.nav');
+/* 日期切換：一次只顯示一天（點日期列切換，不用整頁捲動）。預設：網址 #dN → 旅途中的今天 → 上次看的那天 → DAY 1 */
+/* 大綱（#d0）：全程路線圖＋航班，放在 DAY 1 前面 */
+var ov=document.createElement('div');ov.className='hm-ov';ov.id='d0';
+var intro=$('section.intro'),tix=$('.tickets');
+if(nav&&intro){intro.parentNode.insertBefore(nav,intro);intro.parentNode.insertBefore(ov,intro);var mp=document.createElement('figure');mp.className='hm-map';mp.innerHTML='<a href="images/harima-2027/route-map.webp" target="_blank" rel="noopener" aria-label="放大總路線圖"><img src="images/harima-2027/route-map.webp" width="1672" height="941" alt="海峽日和。總路線圖：關西機場→赤穗→坂越→龍野→姬路→明石→舞子→淡路島→神戶→灘五鄉→關西機場"></a><figcaption class="muted">總路線圖・點圖可放大（示意圖，非精確地圖）</figcaption>';ov.appendChild(mp);var rb=$('.routebox',intro);if(rb)rb.remove();ov.appendChild(intro);if(tix)ov.appendChild(tix);
+ var oa=document.createElement('a');oa.href='#d0';oa.innerHTML='大綱<br>9/9–13';nav.insertBefore(oa,nav.firstChild)}
+var dayEls=[ov].concat($$('article.day'));
+function showDay(n,scroll){n=Math.max(0,Math.min(dayEls.length-1,isNaN(+n)?0:+n));
+ dayEls.forEach(function(el,k){el.hidden=k!==n});
+ if(nav)$$('a[href^="#d"]',nav).forEach(function(a){var on=a.getAttribute('href')==='#d'+n;a.classList.toggle('hm-on',on);if(on)a.setAttribute('aria-selected','true');else a.removeAttribute('aria-selected')});
+ try{history.replaceState(null,'','#d'+n)}catch(e){}set('day',n);
+ if(scroll&&nav){var y=nav.getBoundingClientRect().top+window.scrollY;if(window.scrollY>y||scroll==='force')window.scrollTo(0,y)}}
 if(nav){
- if(di>=0){var ta=$('a[href="#d'+(di+1)+'"]',nav);if(ta){ta.classList.add('hm-today');ta.setAttribute('aria-current','date')}
-  if(!location.hash&&sessionStorage.getItem('hm27-jumped')!==today){sessionStorage.setItem('hm27-jumped',today);
-   setTimeout(function(){var el=document.getElementById('d'+(di+1));if(el)el.scrollIntoView()},300)}}}
+ nav.setAttribute('role','tablist');
+ if(di>=0){var ta=$('a[href="#d'+(di+1)+'"]',nav);if(ta){ta.classList.add('hm-today');ta.setAttribute('aria-current','date')}}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#d"]');if(!a)return;var m=a.getAttribute('href').match(/^#d(\d)$/);if(!m)return;e.preventDefault();showDay(+m[1],a.closest('nav')?true:'force')});
+var hm=location.hash.match(/^#d(\d)$/);
+showDay(hm?+hm[1]:di>=0?di+1:get('day',0),false);
+if(di>=0&&!hm&&sessionStorage.getItem('hm27-jumped')!==today){sessionStorage.setItem('hm27-jumped',today);setTimeout(function(){showDay(di+1,'force')},300)}
 function countdown(){
  var n=Math.round((Date.parse(START+'T00:00:00+09:00')-Date.parse(today+'T00:00:00+09:00'))/864e5);
  if(n>0)return '<b>'+n+'</b><span>天後出發</span>';
