@@ -134,3 +134,7 @@ html.harima-theme .entry small .hm-tk{display:block;margin-top:2px;font-size:12.
 html.harima-theme .entry small .hm-tk:before{content:'門票 ';font-weight:700;color:#ae543e}
 html.harima-theme .entry small .hm-nt{display:block;margin-top:2px;font-size:12.5px;color:#54746d}
 html.harima-theme .entry small .hm-nt:before{content:'提醒 ';font-weight:700;color:#ae543e}
+
+/* 備選景點 */
+html.harima-theme .hm-alt-h{margin:26px 0 4px;font-size:18px;color:#54746d;border-top:2px dashed #c6bca5;padding-top:16px}
+html.harima-theme .entry.hm-alt .time{font-size:12px;color:#54746d}
