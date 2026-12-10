@@ -1,5 +1,5 @@
 /* 海峽日和。旅の手帖：harima.html 專用的實用功能（只在 html.harima-theme 頁面執行）。
-   倒數／今天、天氣、航班動態、住宿地址與「給人看」飯店卡、出發前清單、字體大小、回到最上。
+   封面下方的倒數與天氣、今天、航班動態、住宿地址與「給人看」飯店卡、右側懸浮按鈕（回到最上、字體大小、檢查更新）。
    資料都寫在本檔；天氣會存在手機，離線時顯示上次結果。 */
 (function(){
 'use strict';
@@ -20,11 +20,6 @@ var HOTELS=[
  {zh:'Sunroute Sopra Kobe',ja:'ホテルサンルートソプラ神戸',addr:'兵庫県神戸市中央区磯辺通1-1-22',tel:'078-222-7500',telI:'+81782227500'}
 ];
 var WX=[{n:'臨空城',lat:34.41,lon:135.30},{n:'姬路',lat:34.83,lon:134.69},{n:'明石',lat:34.65,lon:134.99},{n:'淡路島',lat:34.45,lon:134.90},{n:'神戶',lat:34.69,lon:135.19}];
-var TODO={
- '出發前':['台灣駕照正本＋日文譯本（監理站申請）','確認租車預約、取車／還車時間（9/13 16:00–16:30 還車）','租車加購 ETC 卡（明石海峽大橋、高速公路）','姬路飯店無自有停車場：先查周邊收費停車','明石 Times 明石港、神戶合作停車場費用確認','9 月颱風與天氣','亞洲航空手提行李 7 公斤'],
- '隨身':['護照','台灣駕照＋日文譯本','信用卡（加油、停車）','零錢（投幣式停車場）','手機架、車充線','行動電源（只能手提）','防曬・摺疊傘']
-};
-var TIPS=[['🚗 靠左行駛','日本靠左行駛、駕駛座在右；右轉要讓對向直行車，紅燈不可右轉。'],['🅿️ 停車','住宿停車費現場付，表上金額為待確認估算；投幣式停車場常只收現金。'],['⛽ 還車前加滿','9/13 15:30 安排加油，記得保留加油收據給租車公司看。'],['🌀 九月颱風','出發前 3 天開始注意颱風路徑；明石海峽大橋強風時可能限速或封閉。']];
 
 /* ---------- 共用：大字卡 ---------- */
 var sheet=document.createElement('div');sheet.className='hm-sheet';sheet.hidden=true;
@@ -59,7 +54,7 @@ $$('.tickets .ticket').forEach(function(t){var m=t.textContent.match(/AK17[67]/)
 function tokyoDate(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
 var today=tokyoDate(),di=DAYS.indexOf(today);
 var nav=$('nav.nav');
-if(nav){var a=document.createElement('a');a.href='#kit';a.innerHTML='手帖<br>TOOLS';nav.appendChild(a);
+if(nav){
  if(di>=0){var ta=$('a[href="#d'+(di+1)+'"]',nav);if(ta){ta.classList.add('hm-today');ta.setAttribute('aria-current','date')}
   if(!location.hash&&sessionStorage.getItem('hm27-jumped')!==today){sessionStorage.setItem('hm27-jumped',today);
    setTimeout(function(){var el=document.getElementById('d'+(di+1));if(el)el.scrollIntoView()},300)}}}
@@ -70,29 +65,13 @@ function countdown(){
  return '<b>おかえり</b><span>旅程已結束</span>';
 }
 
-/* ---------- 旅の手帖區塊 ---------- */
+/* ---------- 封面下方：倒數與天氣 ---------- */
 var kit=document.createElement('section');kit.className='hm-kit';kit.id='kit';
-var done=get('todo',{});
-var todoHtml=Object.keys(TODO).map(function(g){return '<div class="hm-tg"><h4>'+esc(g)+'</h4>'+TODO[g].map(function(t){var id=g+'|'+t;return '<label class="hm-td"><input type="checkbox" data-hm-td="'+esc(id)+'"'+(done[id]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('')+'</div>'}).join('');
+kit.setAttribute('aria-label','倒數與天氣');
 kit.innerHTML=
- '<div class="kicker">06 / TRAVEL KIT</div><h2>旅の手帖</h2>'+
- '<div class="hm-grid">'+
-  '<div class="hm-card hm-cd"><div class="kicker">出発まで / COUNTDOWN</div><div class="hm-cdv">'+countdown()+'</div><p class="muted">以日本時間計算・旅途中打開會自動跳到當天</p></div>'+
-  '<div class="hm-card"><div class="kicker">天気 / WEATHER</div><div class="hm-wx" id="hmwx"><p class="muted">讀取中…</p></div><p class="muted" id="hmwxn"></p></div>'+
- '</div>'+
- '<div class="hm-grid hm-g2">'+
-  '<div class="hm-card"><div class="kicker">持ち物 / CHECKLIST</div><p class="muted">勾選會存在這支手機。</p>'+todoHtml+'</div>'+
-  '<div class="hm-card"><div class="kicker">ドライブの心得 / DRIVING NOTES</div>'+TIPS.map(function(t){return '<div class="hm-tip"><b>'+esc(t[0])+'</b><p>'+esc(t[1])+'</p></div>'}).join('')+'</div>'+
- '</div>'+
- '<div class="hm-card hm-wide hm-set"><div class="kicker">設定 / SETTINGS</div><div class="hm-setrow"><span>字體大小</span><div class="hm-seg" role="group" aria-label="字體大小">'+['標準','大','特大'].map(function(t,i){return '<button type="button" data-hm-fsz="'+i+'">'+t+'</button>'}).join('')+'</div><button type="button" class="hm-btn hm-btn2" data-upd>↻ 檢查更新</button></div></div>';
-var foot=$('footer.footer');foot.parentNode.insertBefore(kit,foot);
-
-kit.addEventListener('change',function(e){var c=e.target.closest('[data-hm-td]');if(!c)return;var d=get('todo',{});if(c.checked)d[c.getAttribute('data-hm-td')]=1;else delete d[c.getAttribute('data-hm-td')];set('todo',d)});
-
-/* ---------- 字體大小 ---------- */
-function fsz(i){H.classList.remove('hm-fs1','hm-fs2');if(i>0)H.classList.add('hm-fs'+i);$$('[data-hm-fsz]').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-hm-fsz')===i)});set('fsz',i)}
-fsz(+get('fsz',0)||0);
-kit.addEventListener('click',function(e){var b=e.target.closest('[data-hm-fsz]');if(b)fsz(+b.getAttribute('data-hm-fsz'));});
+ '<div class="hm-card hm-cd"><div class="kicker">出発まで / COUNTDOWN</div><div class="hm-cdv">'+countdown()+'</div><p class="muted">以日本時間計算・旅途中打開會自動跳到當天</p></div>'+
+ '<div class="hm-card"><div class="kicker">天気 / WEATHER</div><div class="hm-wx" id="hmwx"><p class="muted">讀取中…</p></div><p class="muted" id="hmwxn"></p></div>';
+var hero=$('section.hero');hero.parentNode.insertBefore(kit,hero.nextSibling);
 
 
 /* ---------- 天氣 ---------- */
@@ -105,8 +84,17 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude='+WX.map(function(w){retu
   var L=A.map(function(x){return {t:x.current.temperature_2m,c:x.current.weather_code,hi:x.daily?x.daily.temperature_2m_max[0]:null,lo:x.daily?x.daily.temperature_2m_min[0]:null}});var t=Date.now();set('wx',{L:L,t:t});drawWx(L,t)})
  .catch(function(){if(!wx)$('#hmwx').innerHTML='<p class="muted">沒有網路，連上網路後顯示天氣。</p>'});
 
-/* ---------- 回到最上 ---------- */
-var top=document.createElement('button');top.type='button';top.className='hm-top';top.setAttribute('aria-label','回到最上面');top.textContent='↑';top.hidden=true;document.body.appendChild(top);
+/* ---------- 右側懸浮按鈕：回到最上、字體大小、檢查更新 ---------- */
+var FSL=['標準','大','特大'];
+var fab=document.createElement('div');fab.className='hm-fab';
+fab.innerHTML='<button type="button" class="hm-top" aria-label="回到最上面" hidden><i>↑</i><small>最上</small></button>'+
+ '<button type="button" class="hm-fsb" aria-label="字體大小"><i>字</i><small></small></button>'+
+ '<button type="button" class="hm-upb" data-upd aria-label="檢查更新"><i>↻</i><small>更新</small></button>';
+document.body.appendChild(fab);
+var top=$('.hm-top',fab),fb=$('.hm-fsb',fab),cur=0;
+function fsz(i){cur=i;H.classList.remove('hm-fs1','hm-fs2');if(i>0)H.classList.add('hm-fs'+i);$('small',fb).textContent=FSL[i];fb.setAttribute('aria-label','字體大小：'+FSL[i]+'（點一下切換）');set('fsz',i)}
+fsz(Math.min(2,+get('fsz',0)||0));
+fb.addEventListener('click',function(){fsz((cur+1)%3)});
 top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 var tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){top.hidden=window.scrollY<900;tk=false})},{passive:true});
 })();
