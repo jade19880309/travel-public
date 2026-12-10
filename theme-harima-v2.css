@@ -112,3 +112,9 @@ html.harima-theme .entry .hm-pha{width:34px;height:34px;font-size:22px;line-heig
 html.harima-theme .daygrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px}
 html.harima-theme .hm-hl{max-width:none;margin:0 6% 34px}
 }
+
+/* 每日和紙底圖路線圖（使用者定稿原圖，DAY 2–5）：整張等比顯示不裁切，點開原圖 */
+html.harima-theme .routebox .hm-rmap{margin:10px 0 12px}
+html.harima-theme .routebox .hm-rmap a{display:block;cursor:zoom-in}
+html.harima-theme .routebox .hm-rmap img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:3px solid #fff9e9;outline:1px solid #c6bca5;background:#f7f0df}
+html.harima-theme .routebox .hm-rmap figcaption{font:12px/1.5 sans-serif;color:#706956;margin-top:6px}
