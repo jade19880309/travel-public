@@ -512,3 +512,10 @@ a.xl:active{transform:scale(.97)}
 .mbx details[open] summary::after{content:' ▴'}
 .mbx details>div{margin-top:6px;padding:2px 12px;border:1px solid var(--soft);border-radius:10px;font-size:14px;line-height:1.5}
 .mbx p{margin:8px 0}
+/* 行程項目選項切換（例：東京 Day 5 早上晴雨二選一、傍晚三選一） */
+.tl li.chi{display:block;padding:10px 8px;margin:6px 0;background:rgba(120,100,60,.07);border:0;border-radius:14px}
+.tl .chh{font-size:14px;font-weight:700;color:var(--red);margin:0 0 6px}
+.tl .chs{margin:0 0 2px}
+.tl .chs button{min-height:40px;font-size:15px;padding:4px 6px}
+.tl .chp{margin:0}
+.tl .chp li:last-child{border-bottom:0;padding-bottom:0}
