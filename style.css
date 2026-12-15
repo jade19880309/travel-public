@@ -523,4 +523,5 @@ a.xl:active{transform:scale(.97)}
 .tl li.mv{margin-left:22px;grid-template-columns:48px 1fr;gap:10px;padding:5px 0 6px;font-size:13.5px;line-height:1.6;color:#857d6c;border-bottom-style:dashed}
 html .tl li.mv .tc{color:#857d6c;font-size:14px;line-height:1.6}
 .tl li.mv .tc small{font-size:12px;color:#9a9282}
-html .tl li.mv .tm{font-size:12px;font-weight:500;line-height:1.6;background:transparent!important;color:#9a8f78!important;border:1px dashed #cfc5ae!important;opacity:1}
+html .tl li.mv .tm{font-size:12px;font-weight:500;line-height:1.6;background:#f7f4ea!important;color:#9a8f78!important;border:1px dashed #cfc5ae!important;opacity:1}
+.tl .chp::before{display:none} /* 選項框內不再畫第二條時間軸線，只留外層那條 */
