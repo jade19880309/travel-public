@@ -175,12 +175,14 @@ dbox.innerHTML=D.map((d,k)=>{const p=d.t.split(' ');
 // 行程項目選項切換：x[1] 是陣列時＝[[按鈕名, [[時間, 內容HTML, 地圖關鍵字?], …]], …]，x[2]＝標題（可省略）；子項目第 4 欄 'mv'＝交通段縮排；整列佔滿寬度，選了哪個記在這支手機
 let CH=ls.get(K+'ch',{})||{};
 const pinH=n=>n?mp(n).replace(/<\/span>$/,spB(KOP[n]||n)+'</span>'):'';
+// 內容以 <b>名稱</b> 開頭時，地圖／語音按鈕直接接在名稱後面；否則放在最後
+const afterB=(h,p)=>{h=String(h);const m=h.startsWith('<b>')?h.indexOf('</b>'):-1;return m<0?h+p:h.slice(0,m+4)+p+h.slice(m+4)};
 function chH(k,x,i){const id=k+'-'+i,o=x[1],c=Math.min(+CH[id]||0,o.length-1);
- return `<li class="chi" data-i="${i}">${x[2]?`<div class="chh">${x[2]}</div>`:''}<div class="ab chs" role="group">${o.map((b,j)=>`<button data-ch="${id}" data-c="${j}" class="${j===c?'on':''}" aria-pressed="${j===c}">${b[0]}</button>`).join('')}</div>${o.map((b,j)=>`<ul class="tl chp"${j===c?'':' hidden'}>${b[1].map(y=>`<li${y[3]==='mv'?' class="mv"':''}><span class="tm">${y[0]}</span><div class="tc">${y[1]}${pinH(y[2])}</div></li>`).join('')}</ul>`).join('')}</li>`}
+ return `<li class="chi" data-i="${i}">${x[2]?`<div class="chh">${x[2]}</div>`:''}<div class="ab chs" role="group">${o.map((b,j)=>`<button data-ch="${id}" data-c="${j}" class="${j===c?'on':''}" aria-pressed="${j===c}">${b[0]}</button>`).join('')}</div>${o.map((b,j)=>`<ul class="tl chp"${j===c?'':' hidden'}>${b[1].map(y=>`<li${y[3]==='mv'?' class="mv"':''}><span class="tm">${y[0]}</span><div class="tc">${afterB(y[1],pinH(y[2]))}</div></li>`).join('')}</ul>`).join('')}</li>`}
 function panel(k){
  const d=D[k],items=d.ab?d[ab]:d.i,im=DI[d.ab?k+ab:k],abL=d.abL||['A 方案','B 方案'];
  const food=!!document.getElementById('food');
- const tl=items.map((x,i)=>{if(Array.isArray(x[1]))return chH(k,x,i);const meal=food&&MEAL.test(x[1])&&!!foodKey(k,x);return `<li class="${meal?'meal':''}${x[2]==='mv'?' mv':''}" data-i="${i}"><span class="tm">${x[0]}</span><div class="tc">${x[1]}${tagH(x[2])}${x[3]?mp(x[3]).replace(/<\/span>$/,spB(KOP[x[3]]||x[3])+'</span>'):''}${x[3]&&KOP[x[3]]&&M.kop!==false?'<small class="kp">'+KOP[x[3]]+'</small>':''}${meal?'<span class="lh" aria-hidden="true">🍴 看美食推薦 ↓</span>':''}${x[4]||''}</div></li>`}).join('');
+ const tl=items.map((x,i)=>{if(Array.isArray(x[1]))return chH(k,x,i);const meal=food&&MEAL.test(x[1])&&!!foodKey(k,x);return `<li class="${meal?'meal':''}${x[2]==='mv'?' mv':''}" data-i="${i}"><span class="tm">${x[0]}</span><div class="tc">${afterB(x[1],tagH(x[2])+pinH(x[3]))}${x[3]&&KOP[x[3]]&&M.kop!==false?'<small class="kp">'+KOP[x[3]]+'</small>':''}${meal?'<span class="lh" aria-hidden="true">🍴 看美食推薦 ↓</span>':''}${x[4]||''}</div></li>`}).join('');
  return `<h3>${d.h}</h3>`
   +(d.lead?`<p class="lead">${d.lead}</p>`:'')
   +(d.ab?`<div class="ab"><button data-v="A" class="${ab==='A'?'on':''}">${abL[0]}</button><button data-v="B" class="${ab==='B'?'on':''}">${abL[1]}</button></div><p class="rate" style="margin:0 0 8px">${d.abN||'依天氣、路況二選一。'}</p>`:'')
