@@ -519,3 +519,6 @@ a.xl:active{transform:scale(.97)}
 .tl .chs button{min-height:40px;font-size:15px;padding:4px 6px}
 .tl .chp{margin:0}
 .tl .chp li:last-child{border-bottom:0;padding-bottom:0}
+/* 交通段（x[2] 或子項目第 4 欄＝'mv'）往右縮一格，像掛在景點下的子項目 */
+.tl li.mv{margin-left:22px;grid-template-columns:52px 1fr;gap:10px;padding:6px 0;font-size:.93em}
+.tl li.mv .tm{font-size:13px;opacity:.75}
