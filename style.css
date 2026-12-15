@@ -520,5 +520,7 @@ a.xl:active{transform:scale(.97)}
 .tl .chp{margin:0}
 .tl .chp li:last-child{border-bottom:0;padding-bottom:0}
 /* 交通段（x[2] 或子項目第 4 欄＝'mv'）往右縮一格，像掛在景點下的子項目 */
-.tl li.mv{margin-left:22px;grid-template-columns:52px 1fr;gap:10px;padding:6px 0;font-size:.93em}
-.tl li.mv .tm{font-size:13px;opacity:.75}
+.tl li.mv{margin-left:22px;grid-template-columns:48px 1fr;gap:10px;padding:5px 0 6px;font-size:13.5px;line-height:1.6;color:#857d6c;border-bottom-style:dashed}
+html .tl li.mv .tc{color:#857d6c;font-size:14px;line-height:1.6}
+.tl li.mv .tc small{font-size:12px;color:#9a9282}
+html .tl li.mv .tm{font-size:12px;font-weight:500;line-height:1.6;background:transparent!important;color:#9a8f78!important;border:1px dashed #cfc5ae!important;opacity:1}
