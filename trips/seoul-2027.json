@@ -33,7 +33,7 @@
     {"ko":"트래블로지 명동 남산 호텔","zh":"首爾明洞南山彩鴻酒店","en":"Travelodge Myeongdong Namsan","tel":"+82264705000","telShow":"+82 2 6470 5000","mapQ":"트래블로지 명동 남산 호텔",
      "addr":["서울특별시 중구 수표로 16","中區水標路 16 號","16, Supyo-ro, Jung-gu, Seoul, South Korea"],
      "big":["트래블로지 명동 남산 호텔","Travelodge Myeongdong Namsan｜首爾明洞南山彩鴻酒店｜서울특별시 중구 수표로 16"],
-     "blocks":[["🕒 入住時間","入住 14:00　退房 12:00"],["🏨 飯店設施","<div class=\"hfl\"><b>1F</b><span>櫃檯 24 小時<br>微波爐</span></div><div class=\"hfl\"><b>B1</b><span>餐廳：早餐 07:00～10:00<br>午餐 11:00～13:30</span></div><div class=\"hfl\"><b>B2</b><span>自助洗衣機、烘衣機　各 ₩5,000</span></div><div class=\"hfl\"><b>各樓層</b><span>飲水機（免費）</span></div><div class=\"hfl\"><b>客房</b><span>免費 Wi-Fi</span></div>"]],
+     "blocks":[["🕒 入住時間","入住 14:00　退房 12:00"],["🏨 飯店設施","<div class=\"hfl\"><b>1F</b><span>櫃檯 24 小時<br>微波爐</span></div><div class=\"hfl\"><b>B1</b><span>餐廳：早餐 07:00～10:00<br>午餐 11:00～13:30</span></div><div class=\"hfl\"><b>B2</b><span>自助洗衣機、烘衣機　各 ₩5,000</span></div><div class=\"hfl\"><b>附近</b><span>自助洗衣店 런드리24 충무로역점（無人店，品牌標示 24 小時營業）<br>在忠武路站附近，從飯店到忠武路站步行約 9 分（約 500 m）；確切地址、機器大小與價格待確認，用 Naver Map 搜店名</span></div><div class=\"hfl\"><b>各樓層</b><span>飲水機（免費）</span></div><div class=\"hfl\"><b>客房</b><span>免費 Wi-Fi</span></div>"]],
      "pic":"hpic","sheets":[["bk","🍳 飯店早餐"],["map","🗺 周邊地圖"]]}
   ],
   "plan": {"sheets": [["seoul","🗺 首爾地圖"]]},
