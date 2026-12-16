@@ -65,6 +65,7 @@
     "Cheonggyecheon": "청계천",
     "Lotte Rent-a-Car Seoul Station": "롯데렌터카 서울역점",
     "PRIA Clinic Gangnam": "프리아의원 강남",
+    "Wondang Gamjatang Myeongdong": "원당감자탕 명동",
     "Ttukseom Hangang Park Sledding Hill": "뚝섬한강공원 눈썰매장"
   },
   "tags": {
@@ -81,7 +82,7 @@
       "t": "2/3 三",
       "s": "台中 → 仁川 → 明洞飯店（凌晨入住）",
       "h": "Day 1 台中 → 仁川 → 明洞",
-      "i": [["17:50","搭 KE2032 自台中出發","f"],["21:35","抵達仁川機場","f","Incheon International Airport"],["22:00","入境、領行李、集合"],["23:00","機場包車前往明洞（12人座，9人＋6件大行李） <a class=\"xl\" href=\"#p-pickup\" data-to=\"p-pickup\">💰 接機參考價</a>","c"],["00:00","抵達飯店辦理入住（預計 00:00～01:00）","c","Travelodge Myeongdong Namsan"]],
+      "i": [["17:50","搭 KE2032 自台中出發","f"],["21:35","抵達仁川機場","f","Incheon International Airport"],["22:00","入境、領行李、集合"],["23:00","機場包車前往明洞（12人座，9人＋6件大行李） <a class=\"xl\" href=\"#p-pickup\" data-to=\"p-pickup\">💰 接機參考價</a>","c"],["00:00","抵達飯店辦理入住（預計 00:00～01:00）","c","Travelodge Myeongdong Namsan"],["01:00","步行到明洞 約 14 分（約 750 m），累的話可搭計程車約 5 分","mv"],["01:15","<b>消夜：元堂馬鈴薯排骨湯</b>（원당감자탕 명동，24 小時營業）<small>馬鈴薯排骨湯、排骨醒酒湯；也可外帶回飯店。<a target='_blank' rel='noopener' href='https://maps.app.goo.gl/JF9CxaSjFjEY7svs7'>📍 店家位置</a>。營業時間以現場為準。</small>","Wondang Gamjatang Myeongdong"],["02:15","步行回飯店 約 14 分（約 750 m）","mv"]],
       "n": "接送車尚未預訂，需確認車輛行李容量。"
     },
     {
