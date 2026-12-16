@@ -112,7 +112,7 @@
    var t=(D.t||'').split(' '),date=t[0]+(t[1]?'（'+t[1]+'）':'');
    var h=(D.h||'').replace(/^Day\s*\d+\s*/i,'');
    var its=(D.ab?D.A:D.i)||[];
-   var li=its.map(function(x){return plain(x[1])}).filter(function(s){return s&&!/^(早餐|午餐|晚餐)$/.test(s)}).slice(0,3);
+   var li=its.map(function(x){return Array.isArray(x[1])?x[1].map(function(o){return o[0]}).join("／"):plain(x[1])}).filter(function(s){return s&&!/^(早餐|午餐|晚餐)$/.test(s)}).slice(0,3);
    var tg=$('.tg',r);
    r.classList.add('dr3');
    r.insertAdjacentHTML('afterbegin','<span class="dl3"><span class="dayhead"><span class="daybadge" style="--badge:url('+V3+'badge-'+((k%6)+1)+'.png)">Day '+(k+1)+'</span><span class="ddate">'+esc(date)+'</span></span><img class="scene" src="'+V3+SCN[k%SCN.length]+'" style="object-position:'+SPOS[k%SPOS.length]+' 50%" alt="" loading="lazy"></span>'
