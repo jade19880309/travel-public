@@ -585,3 +585,19 @@ html.smap-open,html.smap-open body{overflow:hidden}
 @media(max-width:700px){.dnr{margin-left:-74px}}
 /* v354 展開當天行程時隱藏卡片上的三項摘要（和下方時間軸重複） */
 html.th-han .dy.on .dul,html.th-han .dy.on .sv2-dl{display:none!important}
+
+/* 2/5 13:25 南怡島：介紹＋五個可點開的小節（一次展開一個） */
+.nmx{margin:8px 0 2px}
+.nmx .nmi{margin:0 0 8px;font-size:13.5px;line-height:1.6;color:#4a4a44}
+.nmx .nmi b{color:var(--rose3,#a84d59)}
+.nmx details.nm{margin:5px 0;border:1px solid #ecd3d6;border-radius:12px;background:#fff7f7;overflow:hidden}
+.nmx details.nm>summary{position:relative;display:block;padding:8px 34px 8px 12px;font-family:var(--serif,inherit);font-size:15px;font-weight:700;color:var(--rose3,#a84d59);cursor:pointer;list-style:none}
+.nmx details.nm>summary::-webkit-details-marker{display:none}
+.nmx details.nm>summary::after{content:"＋";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:600}
+.nmx details.nm[open]>summary{background:var(--rose3,#a84d59);color:#fff}
+.nmx details.nm[open]>summary::after{content:"－"}
+.nmx .nmb{padding:7px 12px 9px;background:#fffdf8}
+.nmx .nmb p{margin:0 0 5px;font-size:13px;line-height:1.55;font-weight:700;color:var(--navy3,#294760)}
+.nmx .nb{position:relative;margin:4px 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:#3b3a36}
+.nmx .nb::before{content:"❖";position:absolute;left:0;top:1px;font-size:10px;color:var(--rose3,#a84d59)}
+.nmx .nb b{color:var(--ink3,#24394c)}
