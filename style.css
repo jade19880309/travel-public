@@ -570,3 +570,9 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tl .tc details.bk>summary::-webkit-details-marker{display:none}
 .tl .tc details.bk>summary::before{content:'▸ '}
 .tl .tc details.bk[open]>summary::before{content:'▾ '}
+/* v362 門票・提示預設折疊（meta.foldAll） */
+.tl .tc details.mm.all{margin-top:6px}
+.tl .tc details.mm.all>summary{font-size:13px;color:#a84d59;font-weight:600;cursor:pointer;list-style:none}
+.tl .tc details.mm.all>summary::-webkit-details-marker{display:none}
+.tl .tc details.mm.all>summary::before{content:'▸ '}
+.tl .tc details.mm.all[open]>summary::before{content:'▾ '}
