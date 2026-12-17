@@ -537,3 +537,10 @@ html .tl li.mv .tm{font-size:12px;font-weight:500;line-height:1.6;background:#f7
 .note .pth:first-child{margin-top:0}
 /* v353 交通子項目時間與上一列相同時留白，不重複顯示 */
 html .tl li .tm:empty{background:none!important;border:0!important}
+/* v358 租車卡內的路上花費估算（縮小版） */
+.tollx{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.025)}
+.tollx>b{font-size:13.5px;color:var(--sub)}
+.ptb.sm{margin:4px 0}
+.ptb.sm td{padding:4px 2px;font-size:13.5px}
+.ptb.sm small{display:inline;margin-left:4px;font-size:12px}
+.tollx .info li{font-size:12.5px}
