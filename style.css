@@ -544,3 +544,5 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .ptb.sm td{padding:4px 2px;font-size:13.5px}
 .ptb.sm small{display:inline;margin-left:4px;font-size:12px}
 .tollx .info li{font-size:12.5px}
+/* v359 韓文名稱緊接在中文名稱後面 */
+.tl .tc .kp.kpi{display:inline;margin:0 2px 0 6px;font-size:13.5px;font-weight:500;color:var(--sub);word-break:keep-all}
