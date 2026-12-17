@@ -596,3 +596,9 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tl.cards .tc>details.mm.all[open]>summary{margin:0;background:#a84d59;color:#fff;border-color:#a84d59}
 .tl.cards .tc>details.mm.all[open]{margin:6px 0 0 2px;padding:2px 0 2px 10px;border-left:2px solid #ecd3d6}
 .tl.cards .tc>details.mm.all .pt>div,.tl.cards .tc>details.mm.all .pth{font-size:13px;color:#5d5548}
+/* v369 晚餐推薦收進同一個「＋」裡 */
+.tl.cards .tc>details.mm.all>.dnr{margin:8px 0 2px;max-width:100%;box-sizing:border-box}
+.tl.cards .tc>details.mm.all .dnt{gap:10px}
+.tl.cards .tc>details.mm.all .dnt img{flex-basis:70px;width:70px;height:70px}
+.tl.cards .tc>details.mm.all .dni{min-width:0;font-size:13px}
+.tl.cards .tc>details.mm.all .dnn{font-size:16px}
