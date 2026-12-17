@@ -602,3 +602,8 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tl.cards .tc>details.mm.all .dnt img{flex-basis:70px;width:70px;height:70px}
 .tl.cards .tc>details.mm.all .dni{min-width:0;font-size:13px}
 .tl.cards .tc>details.mm.all .dnn{font-size:16px}
+/* v370 卡片標題列：韓文名整段不拆行、地圖鈕不拆開；放不下就整段換到下一行 */
+.tl.cards .tc .kp.kpi{white-space:nowrap}
+.tl.cards .tc>.maps{white-space:nowrap;display:inline-flex;align-items:center;vertical-align:middle}
+.tl.cards .tc>b:first-child{word-break:keep-all;overflow-wrap:anywhere}
+.tl .tc details.bk>summary{word-break:keep-all}
