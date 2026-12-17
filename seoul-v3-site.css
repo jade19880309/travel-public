@@ -555,3 +555,24 @@ html.smap-open,html.smap-open body{overflow:hidden}
 #smap .smb svg{width:20px;height:20px}
 #smap .smb.sm-x{padding:0;justify-content:center;background:#34465b;border-color:#34465b;color:#fff}
 #smap .smh{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin:0;text-align:center;font-size:12.5px;color:#6b5a4c;text-shadow:0 0 6px #fff,0 0 3px #fff;pointer-events:none}
+
+/* Day 2 19:00 明洞晚餐推薦卡（醒目標題＋縮圖店家卡；不用 ul/li，避免吃到 .tl li 的時間軸樣式） */
+.dnr{margin:10px 0 2px}
+.dnr .dnh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 9px;padding:8px 14px;background:var(--rose3,#a84d59);color:#fff;border-radius:10px;font-family:var(--serif,inherit);font-size:18px;font-weight:800;letter-spacing:2px;line-height:1.3;box-shadow:0 2px 6px rgba(120,40,50,.22)}
+.dnr .dnh span{font-size:20px;letter-spacing:0}
+.dnr .dnh em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.04em;opacity:.92}
+.dnr .dnc{margin:0 0 10px;padding:11px 12px 10px;background:var(--card3,#fffdf8);border:1px solid var(--line3,#e3d9cc);border-radius:14px;box-shadow:0 2px 5px #69543c1a;color:var(--ink3,#24394c)}
+.dnr .dnt{display:flex;gap:12px;align-items:center}
+.dnr .dnt img{flex:0 0 76px;width:76px;height:76px;object-fit:cover;border-radius:14px;background:#e9e1d4}
+.dnr .dni{min-width:0;display:flex;flex-direction:column;gap:2px}
+.dnr .dnn{font-size:16.5px;font-weight:800;line-height:1.3}
+.dnr .dnrt{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px;line-height:1.4;color:#5c5446}
+.dnr .dnrt span{white-space:nowrap}
+.dnr .dnty{font-size:13px;line-height:1.4;color:#5c5446}
+.dnr .dnty::before{content:"🍽 ";font-size:12px}
+.dnr .dnop{font-size:13.5px;font-weight:700;line-height:1.4;color:#2f7a4a}
+.dnr .dnp{margin:9px 0 5px;font-size:15px;line-height:1.6}
+.dnr .dnp b{font-weight:800}
+.dnr .dnb{position:relative;margin:3px 0;padding-left:20px;font-size:14.5px;line-height:1.6;color:#3b3a36}
+.dnr .dnb::before{content:"○";position:absolute;left:3px;top:0;color:var(--rose3,#a84d59);font-size:12px}
+.dnr .dnf{margin:2px 0 0;font-size:12px;line-height:1.5;color:#8a8272}
