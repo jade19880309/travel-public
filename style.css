@@ -586,3 +586,6 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tl.cards .tc details.mm.all[open]>summary{margin-bottom:4px}
 .tl.cards .maps,.tl.cards .tag{transform:none}
 .tl.cards .tc .maps{vertical-align:middle}
+.tl.cards .tc details.mm.all>summary{padding:0 9px;font-size:15px;line-height:1.5;min-width:30px;text-align:center}
+.tl.cards .tc details.mm.all>summary::before{content:'＋'}
+.tl.cards .tc details.mm.all[open]>summary::before{content:'－'}
