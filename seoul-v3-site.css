@@ -601,3 +601,14 @@ html.th-han .dy.on .dul,html.th-han .dy.on .sv2-dl{display:none!important}
 .nmx .nb{position:relative;margin:4px 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:#3b3a36}
 .nmx .nb::before{content:"❖";position:absolute;left:0;top:1px;font-size:10px;color:var(--rose3,#a84d59)}
 .nmx .nb b{color:var(--ink3,#24394c)}
+
+/* 2/5 13:25 南怡島：現場照片與說明（放在「＋」條列最後；取消條列圓點） */
+.tc .pt>div.nmg{padding-left:0;margin:8px 0 2px}
+.tc .pt>div.nmg::before{display:none}
+.nmg .nmgh{display:block;margin:0 0 6px;font-family:var(--serif,inherit);font-size:13.5px;font-weight:700;color:var(--rose3,#a84d59)}
+.nmg .nmf{margin:0 0 10px;padding:6px 6px 7px;background:#fffdf8;border:1px solid #ecdccf;border-radius:12px;box-shadow:0 2px 5px #69543c1a}
+.nmg .nmf img{display:block;width:100%;height:auto;border-radius:8px}
+.nmg .nmf figcaption{margin-top:6px;font-size:12.5px;line-height:1.6;color:#4a4a44}
+.nmg .nmf figcaption b{display:block;margin-bottom:1px;font-family:var(--serif,inherit);font-size:13.5px;color:var(--navy3,#294760)}
+.nmg .nmf figcaption em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;color:#8a8272}
+.nmg .nmcr{display:block;font-size:11.5px;line-height:1.5;color:#8a8272;text-align:right}
