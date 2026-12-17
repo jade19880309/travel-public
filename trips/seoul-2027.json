@@ -4,7 +4,7 @@
     "title": "2027 首爾春節自由行",
     "start": "2027-02-03",
     "end": "2027-02-08",
-    "store": "seoul27", "cards": true
+    "store": "seoul27", "cards": true, "foldAll": true
   },
   "weather": [{"name":"首爾","lat":37.5665,"lon":126.978}],
   "nav": [["flight","航班"],["plan","行程"],["hotel","住宿"],["phr","韓語"],["food","美食"],["price","價格"],["tips","注意"],["todo","待辦"],["apps","App"]],
