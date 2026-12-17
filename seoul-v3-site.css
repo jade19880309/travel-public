@@ -556,23 +556,30 @@ html.smap-open,html.smap-open body{overflow:hidden}
 #smap .smb.sm-x{padding:0;justify-content:center;background:#34465b;border-color:#34465b;color:#fff}
 #smap .smh{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin:0;text-align:center;font-size:12.5px;color:#6b5a4c;text-shadow:0 0 6px #fff,0 0 3px #fff;pointer-events:none}
 
-/* Day 2 19:00 明洞晚餐推薦卡（醒目標題＋縮圖店家卡；不用 ul/li，避免吃到 .tl li 的時間軸樣式） */
-.dnr{margin:10px 0 2px}
-.dnr .dnh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 9px;padding:8px 14px;background:var(--rose3,#a84d59);color:#fff;border-radius:10px;font-family:var(--serif,inherit);font-size:18px;font-weight:800;letter-spacing:2px;line-height:1.3;box-shadow:0 2px 6px rgba(120,40,50,.22)}
-.dnr .dnh span{font-size:20px;letter-spacing:0}
-.dnr .dnh em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.04em;opacity:.92}
-.dnr .dnc{margin:0 0 10px;padding:11px 12px 10px;background:var(--card3,#fffdf8);border:1px solid var(--line3,#e3d9cc);border-radius:14px;box-shadow:0 2px 5px #69543c1a;color:var(--ink3,#24394c)}
-.dnr .dnt{display:flex;gap:12px;align-items:center}
-.dnr .dnt img{flex:0 0 76px;width:76px;height:76px;object-fit:cover;border-radius:14px;background:#e9e1d4}
-.dnr .dni{min-width:0;display:flex;flex-direction:column;gap:2px}
-.dnr .dnn{font-size:16.5px;font-weight:800;line-height:1.3}
-.dnr .dnrt{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px;line-height:1.4;color:#5c5446}
+/* Day 2 19:00 明洞晚餐推薦：同首爾手帳風（水彩筆刷籤標題、撕邊紙卡、膠帶拍立得照；不用 ul/li，避免吃到 .tl li 時間軸樣式） */
+.dnr{margin:12px 0 2px}
+.dnr .dnh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin:0 0 4px}
+.dnr .dnbr{display:inline-flex;align-items:center;gap:6px;padding:4px 24px 5px 6px;background:url('images/seoul-2027/decor/brush-rose.png') center/100% 100% no-repeat;color:#fff;font-family:var(--serif,inherit);font-size:19px;font-weight:700;letter-spacing:.08em;line-height:1.3;text-shadow:0 1px 1px rgba(50,30,30,.3)}
+.dnr .dnic{width:30px;height:30px;padding:3px;object-fit:contain;background:#fffdf8;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.dnr .dnh em{font-family:var(--serif,inherit);font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--rose3,#a84d59)}
+.dnr .dnc{position:relative;margin:2px 0 6px;padding:6px 8px 4px;background:none;border:1px solid transparent;border-image:url('images/seoul-2027/v3/paper-s.png') 34 fill / 15px / 0 stretch;color:var(--ink3,#24394c)}
+.dnr .dnt{display:flex;gap:14px;align-items:center;padding-bottom:9px;border-bottom:1px dashed #d5c9bc}
+.dnr .dnt img{position:relative;flex:0 0 82px;width:82px;height:82px;object-fit:cover;padding:4px 4px 12px;background:#fffdf8;box-shadow:0 2px 6px #69543c40;transform:rotate(-2.5deg);box-sizing:border-box;margin:3px 2px 0 4px}
+.dnr .dnc:nth-of-type(even) .dnt img{transform:rotate(2deg)}
+.dnr .dnt{position:relative}
+.dnr .dnt::before{content:"";position:absolute;left:24px;top:-3px;width:34px;height:13px;background:rgba(214,150,160,.55);transform:rotate(-6deg);z-index:2;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.dnr .dni{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.dnr .dnn{font-family:var(--serif,inherit);font-size:17px;font-weight:700;line-height:1.3;color:var(--ink3,#24394c)}
+.dnr .dnrt{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;font-size:13px;line-height:1.4;color:#5c5446}
 .dnr .dnrt span{white-space:nowrap}
-.dnr .dnty{font-size:13px;line-height:1.4;color:#5c5446}
-.dnr .dnty::before{content:"🍽 ";font-size:12px}
-.dnr .dnop{font-size:13.5px;font-weight:700;line-height:1.4;color:#2f7a4a}
-.dnr .dnp{margin:9px 0 5px;font-size:15px;line-height:1.6}
-.dnr .dnp b{font-weight:800}
+.dnr .dnrt span:first-child{padding:0 8px;border-radius:9px;background:#f3e2df;color:var(--rose3,#a84d59);font-weight:700}
+.dnr .dnty{font-size:12.5px;line-height:1.4;color:var(--navy3,#294760)}
+.dnr .dnty::before{content:"🍽 ";font-size:11.5px}
+.dnr .dnop{font-size:13px;font-weight:700;line-height:1.4;color:var(--navy3,#294760)}
+.dnr .dnop::before{content:"🕒 ";font-size:11.5px;font-weight:400}
+.dnr .dnp{margin:9px 0 4px;font-size:15px;line-height:1.6}
+.dnr .dnp b{font-weight:800;color:var(--rose3,#a84d59)}
 .dnr .dnb{position:relative;margin:3px 0;padding-left:20px;font-size:14.5px;line-height:1.6;color:#3b3a36}
-.dnr .dnb::before{content:"○";position:absolute;left:3px;top:0;color:var(--rose3,#a84d59);font-size:12px}
-.dnr .dnf{margin:2px 0 0;font-size:12px;line-height:1.5;color:#8a8272}
+.dnr .dnb::before{content:"❖";position:absolute;left:2px;top:1px;color:var(--rose3,#a84d59);font-size:11px}
+.dnr .dnf{margin:0;padding:2px 6px 2px 14px;font-size:12px;line-height:1.5;color:#8a8272;text-align:right;background:var(--bg3,#fdf8f3);position:relative}
+@media(max-width:700px){.dnr{margin-left:-74px}}
