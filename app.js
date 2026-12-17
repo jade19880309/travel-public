@@ -189,7 +189,7 @@ function panel(k){
   +(d.lead?`<p class="lead">${d.lead}</p>`:'')
   +(d.ab?`<div class="ab"><button data-v="A" class="${ab==='A'?'on':''}">${abL[0]}</button><button data-v="B" class="${ab==='B'?'on':''}">${abL[1]}</button></div><p class="rate" style="margin:0 0 8px">${d.abN||'依天氣、路況二選一。'}</p>`:'')
   +(im?`<div class="btns" style="margin:0 0 10px"><button class="b bt gd mapbtn" data-img="${im}">🖼 當日行程圖</button></div>`:'')
-  +`<ul class="tl${M.fold?' cards':''}">${tl}</ul>`
+  +`<ul class="tl${M.cards||M.fold?' cards':''}">${tl}</ul>`
   +(d.x||[]).map(b=>`<details class="dx"><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join('')
   +`<div class="note">${d.ab?(ab==='A'?d.nA:d.nB):d.n}</div>`
   +`<div class="dn">${k>0?`<button data-go="${k-1}">← 前一天</button>`:''}${k<D.length-1?`<button data-go="${k+1}">下一天 →</button>`:''}</div>`;
