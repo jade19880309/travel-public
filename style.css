@@ -546,3 +546,21 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tollx .info li{font-size:12.5px}
 /* v359 韓文名稱緊接在中文名稱後面 */
 .tl .tc .kp.kpi{display:inline;margin:0 2px 0 6px;font-size:13.5px;font-weight:500;color:var(--sub);word-break:keep-all}
+/* v360 首爾行程卡片式（meta.fold）：每個景點一張卡、交通是卡片之間的小字、說明收合 */
+.tl.cards>li:not(.mv):not(.chi){background:#fff;border:1px solid #eadfcf;border-radius:14px;padding:10px 10px 10px 0;margin:10px 0;box-shadow:0 1px 3px rgba(80,60,30,.08)}
+.tl.cards .chp>li:not(.mv){background:#fff;border:1px solid #eadfcf;border-radius:14px;padding:10px 10px 10px 0;margin:8px 0}
+.tl.cards .tc>b:first-child{font-size:17px}
+.tl.cards .kp.kpi{display:block;margin:1px 0 4px;font-size:13px}
+.tl.cards .maps,.tl.cards .tag{transform:scale(.82);transform-origin:left center}
+.tl.cards li.mv{padding:2px 0;margin:0}
+.tl.cards li.mv .tm{visibility:hidden}
+.tl.cards li.mv .tc{font-size:12.5px;color:#8f8676}
+.tl.cards li.mv .tc::before{content:'↓ ';color:#c9a96b;font-weight:700}
+.tl.cards .tc .one{font-size:13.5px;color:#6f6656;margin-top:2px}
+.tl.cards .tc details.mm{margin-top:4px}
+.tl.cards .tc details.mm>summary{font-size:12.5px;color:#a84d59;cursor:pointer;list-style:none}
+.tl.cards .tc details.mm>summary::-webkit-details-marker{display:none}
+.tl.cards .tc details.mm>summary::before{content:'▸ '}
+.tl.cards .tc details.mm[open]>summary::before{content:'▾ '}
+.tl.cards .tc .pt>div{font-size:13.5px}
+.tl.cards .tc .one>b:first-child{color:#b08a3e;font-size:12.5px;margin-right:6px}
