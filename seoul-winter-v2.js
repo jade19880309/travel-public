@@ -89,7 +89,7 @@
    var h=((DAYS[k]||{}).h||'').replace(/^Day\s*\d+\s*/i,'');
    r.insertAdjacentHTML('afterbegin','<strong class="sv2-dn">Day '+(k+1)+'</strong>');
    var D=DAYS[k]||{},its=(D.ab?D.A:D.i)||[],tx=function(s){var e=document.createElement('div');e.innerHTML=s||'';return (e.textContent||'').trim()};
-   var li=its.filter(function(x){return x[2]!=="mv"}).map(function(x){return Array.isArray(x[1])?x[1].map(function(o){return o[0]}).join("／"):tx(String(x[1]).replace(/<small[\s\S]*?<\/small>/g,""))}).filter(function(s){return s&&!/^(早餐|午餐|晚餐)$/.test(s)}).slice(0,3);
+   var li=its.filter(function(x){return x[2]!=="mv"}).map(function(x){if(Array.isArray(x[1]))return x[1].map(function(o){return o[0]}).join("／");var m=/^\s*<b>([\s\S]*?)<\/b>/.exec(String(x[1]));return tx(m?m[1]:String(x[1]).replace(/<small[\s\S]*?<\/small>/g,""))}).filter(function(s){return s&&!/飯店|租車|還車|休息站|早餐|午餐|晚餐|宵夜/.test(s)}).slice(0,3);
    var b=$('b',r);if(b)b.insertAdjacentHTML('afterend','<img class="sv2-dimg" src="'+IMG+(DIMG[k]||'day-1')+'.jpg" alt="" loading="lazy">'+(h?'<span class="sv2-dt">'+h+'</span>':'')+(li.length?'<span class="sv2-dl">'+li.map(function(s){return '<i>'+s.replace(/[<>&]/g,'')+'</i>'}).join('')+'</span>':''))})}
 
  // ===== 底部日期列（dock2）：加「總覽」回到每日行程；日期鍵加 D1～D6 =====

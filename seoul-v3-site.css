@@ -583,3 +583,5 @@ html.smap-open,html.smap-open body{overflow:hidden}
 .dnr .dnb::before{content:"❖";position:absolute;left:2px;top:1px;color:var(--rose3,#a84d59);font-size:11px}
 .dnr .dnf{margin:0;padding:2px 6px 2px 14px;font-size:12px;line-height:1.5;color:#8a8272;text-align:right;background:var(--bg3,#fdf8f3);position:relative}
 @media(max-width:700px){.dnr{margin-left:-74px}}
+/* v354 展開當天行程時隱藏卡片上的三項摘要（和下方時間軸重複） */
+html.th-han .dy.on .dul,html.th-han .dy.on .sv2-dl{display:none!important}

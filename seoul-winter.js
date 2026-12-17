@@ -112,7 +112,7 @@
    var t=(D.t||'').split(' '),date=t[0]+(t[1]?'（'+t[1]+'）':'');
    var h=(D.h||'').replace(/^Day\s*\d+\s*/i,'');
    var its=(D.ab?D.A:D.i)||[];
-   var li=its.filter(function(x){return x[2]!=="mv"}).map(function(x){return Array.isArray(x[1])?x[1].map(function(o){return o[0]}).join("／"):plain(String(x[1]).replace(/<small[\s\S]*?<\/small>/g,""))}).filter(function(s){return s&&!/^(早餐|午餐|晚餐)$/.test(s)}).slice(0,3);
+   var li=its.filter(function(x){return x[2]!=="mv"}).map(function(x){if(Array.isArray(x[1]))return x[1].map(function(o){return o[0]}).join("／");var m=/^\s*<b>([\s\S]*?)<\/b>/.exec(String(x[1]));return plain(m?m[1]:String(x[1]).replace(/<small[\s\S]*?<\/small>/g,""))}).filter(function(s){return s&&!/飯店|租車|還車|休息站|早餐|午餐|晚餐|宵夜/.test(s)}).slice(0,3);
    var tg=$('.tg',r);
    r.classList.add('dr3');
    r.insertAdjacentHTML('afterbegin','<span class="dl3"><span class="dayhead"><span class="daybadge" style="--badge:url('+V3+'badge-'+((k%6)+1)+'.png)">Day '+(k+1)+'</span><span class="ddate">'+esc(date)+'</span></span><img class="scene" src="'+V3+SCN[k%SCN.length]+'" style="object-position:'+SPOS[k%SPOS.length]+' 50%" alt="" loading="lazy"></span>'
