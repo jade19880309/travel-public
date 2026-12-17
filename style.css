@@ -525,3 +525,13 @@ html .tl li.mv .tc{color:#857d6c;font-size:14px;line-height:1.6}
 .tl li.mv .tc small{font-size:12px;color:#9a9282}
 html .tl li.mv .tm{font-size:12px;font-weight:500;line-height:1.6;background:#f7f4ea!important;color:#9a8f78!important;border:1px dashed #cfc5ae!important;opacity:1}
 .tl .chp::before{display:none} /* 選項框內不再畫第二條時間軸線，只留外層那條 */
+/* 景點說明條列（sw v343） */
+.tl .tc ul.pt{list-style:none;margin:4px 0 2px;padding:0;color:var(--sub);font-size:14px;line-height:1.55}
+.tl .tc ul.pt li{display:block;position:relative;padding:0 0 0 14px;margin:2px 0;border:0;background:none;grid-template-columns:none;gap:0}
+.tl .tc ul.pt li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+.tl .tc ul.pt li::after{display:none}
+.tl .tc ul.pt b{color:var(--ink,inherit)}
+.tl .tc .pth{display:block;margin-top:6px;font-size:14px;font-weight:700;color:var(--sub)}
+.note ul.pt{list-style:none;margin:0;padding:0}
+.note ul.pt li{position:relative;padding-left:14px;margin:3px 0}
+.note ul.pt li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
