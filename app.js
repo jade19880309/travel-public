@@ -182,7 +182,7 @@ function chH(k,x,i){const id=k+'-'+i,o=x[1],c=Math.min(+CH[id]||0,o.length-1);
 function panel(k){
  const d=D[k],items=d.ab?d[ab]:d.i,im=DI[d.ab?k+ab:k],abL=d.abL||['A 方案','B 方案'];
  const food=!!document.getElementById('food');
- const tl=items.map((x,i)=>{if(Array.isArray(x[1]))return chH(k,x,i);const meal=food&&MEAL.test(x[1])&&!!foodKey(k,x);return `<li class="${meal?'meal':''}${x[2]==='mv'?' mv':''}" data-i="${i}"><span class="tm">${x[0]}</span><div class="tc">${afterB(x[1],tagH(x[2])+pinH(x[3]))}${x[3]&&KOP[x[3]]&&M.kop!==false?'<small class="kp">'+KOP[x[3]]+'</small>':''}${meal?'<span class="lh" aria-hidden="true">🍴 看美食推薦 ↓</span>':''}${x[4]||''}</div></li>`}).join('');
+ const seenK=new Set();const tl=items.map((x,i)=>{if(Array.isArray(x[1]))return chH(k,x,i);const kpOnce=x[3]&&!seenK.has(x[3]);if(x[3])seenK.add(x[3]);const meal=food&&MEAL.test(x[1])&&!!foodKey(k,x);return `<li class="${meal?'meal':''}${x[2]==='mv'?' mv':''}" data-i="${i}"><span class="tm">${x[0]}</span><div class="tc">${afterB(x[1],tagH(x[2])+pinH(x[3]))}${kpOnce&&KOP[x[3]]&&M.kop!==false?'<small class="kp">'+KOP[x[3]]+'</small>':''}${meal?'<span class="lh" aria-hidden="true">🍴 看美食推薦 ↓</span>':''}${x[4]||''}</div></li>`}).join('');
  return `<h3>${d.h}</h3>`
   +(d.lead?`<p class="lead">${d.lead}</p>`:'')
   +(d.ab?`<div class="ab"><button data-v="A" class="${ab==='A'?'on':''}">${abL[0]}</button><button data-v="B" class="${ab==='B'?'on':''}">${abL[1]}</button></div><p class="rate" style="margin:0 0 8px">${d.abN||'依天氣、路況二選一。'}</p>`:'')

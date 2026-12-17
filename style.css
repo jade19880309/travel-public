@@ -535,3 +535,5 @@ html .tl li.mv .tm{font-size:12px;font-weight:500;line-height:1.6;background:#f7
 .tc .pth .maps{vertical-align:-8px}
 .note .pth{display:block;margin:10px 0 2px;font-size:14.5px;font-weight:700;color:var(--red)}
 .note .pth:first-child{margin-top:0}
+/* v353 交通子項目時間與上一列相同時留白，不重複顯示 */
+html .tl li .tm:empty{background:none!important;border:0!important}

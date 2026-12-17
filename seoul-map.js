@@ -40,6 +40,8 @@
    var ab=d.ab?((dy.querySelector('.ab button.on')||{}).dataset||{}).v||'A':null;
    var items=d.ab?d[ab]:d.i,x=items&&items[+li.dataset.i];if(!x||!x[3])return;
    var id=BY[x[3]];if(!id||!PT[id])return;var p=PT[id],tc=li.querySelector('.tc');if(!tc)return;
+   // 沒有貼紙的點（飯店、首爾車站…）名稱後已有地圖鈕，不再重複放「地圖位置」按鈕
+   if(!p[4])return;
    tc.insertAdjacentHTML('beforeend',p[4]
     ?'<button type="button" class="smk stk" data-mp="'+id+'" aria-label="在水彩地圖上看 '+esc(p[2])+' 的位置"><img src="'+STK+p[4]+'-building.png" alt="" loading="lazy"><span class="smk-t">'+PIN+'地圖位置</span></button>'
     :'<button type="button" class="smk smk-only" data-mp="'+id+'" aria-label="在水彩地圖上看 '+esc(p[2])+' 的位置"><span class="smk-t">'+PIN+'地圖位置</span></button>');
