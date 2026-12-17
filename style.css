@@ -564,3 +564,9 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tl.cards .tc details.mm[open]>summary::before{content:'▾ '}
 .tl.cards .tc .pt>div{font-size:13.5px}
 .tl.cards .tc .one>b:first-child{color:#b08a3e;font-size:12.5px;margin-right:6px}
+/* v361 備選／備案預設折疊 */
+.tl .tc details.bk{margin-top:8px;border:1px dashed #d8c9ad;border-radius:10px;padding:6px 10px;background:#fffdf8}
+.tl .tc details.bk>summary{font-weight:700;color:#a84d59;font-size:14px;cursor:pointer;list-style:none}
+.tl .tc details.bk>summary::-webkit-details-marker{display:none}
+.tl .tc details.bk>summary::before{content:'▸ '}
+.tl .tc details.bk[open]>summary::before{content:'▾ '}
