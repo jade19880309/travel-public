@@ -626,3 +626,10 @@ html.th-han .dy.on .dul,html.th-han .dy.on .sv2-dl{display:none!important}
 .nmg:not(.th)>.nmgh,.nmg:not(.th)>.nmcr{grid-column:1/-1}
 }
 @media (min-width:700px){.nmg:not(.th){gap:6px}.nmg:not(.th) .nmf{padding:3px 3px 4px;border-radius:8px}.nmg:not(.th) .nmf img{border-radius:6px}.nmg:not(.th) .nmf figcaption{margin-top:3px;text-align:center}}
+/* 手機版：卡片內照片往左延伸到時間欄下方，放大顯示 */
+@media (max-width:699px){
+.tl.cards .tc .nmg{margin-left:-65px;width:calc(100% + 65px);box-sizing:border-box}
+.tl.cards .tc .nmg:not(.th) .nmf img{aspect-ratio:4/3;object-fit:cover}
+.tl.cards .tc .nmg.th{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:699px){.tl.cards .tc:has(>details.mm.all) .nmg{width:calc(100% + 95px)}}
