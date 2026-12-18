@@ -612,3 +612,5 @@ html.th-han .dy.on .dul,html.th-han .dy.on .sv2-dl{display:none!important}
 .nmg .nmf figcaption b{display:block;margin-bottom:1px;font-family:var(--serif,inherit);font-size:13.5px;color:var(--navy3,#294760)}
 .nmg .nmf figcaption em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;color:#8a8272}
 .nmg .nmcr{display:block;font-size:11.5px;line-height:1.5;color:#8a8272;text-align:right}
+
+.nmg .nmrow{display:flex;gap:5px}.nmg .nmrow img{width:calc(50% - 2.5px);height:auto;object-fit:cover}
