@@ -620,7 +620,7 @@ html.th-han .dy.on .dul,html.th-han .dy.on .sv2-dl{display:none!important}
 .nmg.th.c2{grid-template-columns:repeat(2,1fr)}
 /* 電腦版：照片兩張並排、不要一張佔滿 */
 @media (min-width:700px){
-.nmg:not(.th){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;max-width:620px}
+.nmg:not(.th){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;max-width:none}
 .nmg:not(.th) .nmf{margin:0}
 .nmg:not(.th) .nmf img{aspect-ratio:4/3;object-fit:cover}
 .nmg:not(.th)>.nmgh,.nmg:not(.th)>.nmcr{grid-column:1/-1}
