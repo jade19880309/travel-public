@@ -618,3 +618,5 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 #pass .pst.pr td small{display:block;color:#8a7b6b;font-size:11px;font-weight:400}
 #pass .pst.kv td:first-child{white-space:nowrap;color:#6b5a48;font-weight:600}
 #pass .pst tr.hl td{background:#fbeeee;color:#8f2f3a;font-weight:600}
+#pass .pst.pr tr.dg td{background:#faf6ef;color:#8f2f3a;font-weight:700;text-align:left!important;padding-top:8px;border-bottom:1px solid #e6d9c6}
+#pass .pst.pr tr.ch td:first-child{padding-left:16px}
