@@ -607,3 +607,14 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 .tl.cards .tc>.maps{white-space:nowrap;display:inline-flex;align-items:center;vertical-align:middle}
 .tl.cards .tc>b:first-child{word-break:keep-all;overflow-wrap:anywhere}
 .tl .tc details.bk>summary{word-break:keep-all}
+/* 轉轉卡專區表格（首爾價格參考下方） */
+#pass .psh{margin:14px 4px 6px;font-size:15px}#pass .psh small{margin-left:6px;color:#8a7b6b;font-size:12px;font-weight:400}
+#pass .pswrap{overflow-x:auto;margin:0 0 4px}
+#pass .pst{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+#pass .pst th{background:#f3ece1;color:#6b5a48;font-weight:600;text-align:left;padding:6px 7px;white-space:nowrap}
+#pass .pst td{padding:6px 7px;border-bottom:1px solid #eee4d6;vertical-align:top}
+#pass .pst.pr{font-size:12.5px}#pass .pst.pr td,#pass .pst.pr th{padding:6px 4px}
+#pass .pst.pr td:nth-child(n+2),#pass .pst.pr th:nth-child(n+2){text-align:right;white-space:nowrap}
+#pass .pst.pr td small{display:block;color:#8a7b6b;font-size:11px;font-weight:400}
+#pass .pst.kv td:first-child{white-space:nowrap;color:#6b5a48;font-weight:600}
+#pass .pst tr.hl td{background:#fbeeee;color:#8f2f3a;font-weight:600}
