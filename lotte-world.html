@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>樂天世界快查｜首爾 2027</title>
+<meta name="theme-color" content="#8f2f3a">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#faf6ef;color:#3a2e25;-webkit-text-size-adjust:100%}
+header{background:#8f2f3a;color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-top,0)) ;position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:10px}
+header a{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
+header h1{font-size:17px;margin:0;flex:1}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(80,50,30,.12);padding:12px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 8px;color:#8f2f3a}
+#map{height:300px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.chip{border:1px solid #d9c9b4;background:#fff;color:#3a2e25;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;font-family:inherit}
+button.on,.chip.on{background:#8f2f3a;border-color:#8f2f3a;color:#fff}
+#loc{font-size:13px;color:#6b5a48;margin-top:8px;line-height:1.5}
+.floors{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.floors button{border-radius:10px;padding:9px 4px;font-weight:600}
+.floorhint{font-size:13px;color:#6b5a48;margin:10px 2px 6px;line-height:1.5}
+.kids{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kids label{font-size:13px;color:#6b5a48;display:flex;flex-direction:column;gap:3px}
+.kids input{font-size:16px;padding:6px 8px;border:1px solid #d9c9b4;border-radius:8px;width:100%}
+ul.rides{list-style:none;margin:0;padding:0}
+ul.rides li{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid #efe5d8}
+ul.rides li:last-child{border:0}
+ul.rides li.done .nm{text-decoration:line-through;color:#a89888}
+ul.rides input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:#8f2f3a;flex:none}
+.nm{font-weight:600;font-size:15px}
+.nm small{font-weight:400;color:#8a7a6a;font-size:12px;margin-left:4px}
+.meta{font-size:12.5px;color:#6b5a48;margin-top:2px}
+.who{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.who span{font-size:12px;border-radius:6px;padding:1px 7px;background:#e8f3ea;color:#2f6b3c}
+.who span.no{background:#f6e3e3;color:#8f2f3a}
+.note{font-size:12px;color:#8a7a6a;line-height:1.6}
+.note a{color:#8f2f3a}
+.cnt{font-size:12px;color:#8a7a6a;font-weight:400;margin-left:6px}
+</style>
+</head>
+<body>
+<header><a href="./?t=seoul-2027">‹ 行程</a><h1>樂天世界快查</h1></header>
+<main>
+
+<section class="card">
+  <h2>我在哪</h2>
+  <div id="map"></div>
+  <div class="row" style="margin-top:8px"><button id="gps">📍 顯示我的位置</button></div>
+  <div id="loc">室內 GPS 會飄、也分不出樓層，室內請用下面的樓層快選。</div>
+</section>
+
+<section class="card">
+  <h2>小孩身高（cm）<span class="cnt">填了會自動標誰能玩</span></h2>
+  <div class="kids">
+    <label>12 歲<input type="number" inputmode="numeric" data-k="0" placeholder="例 150"></label>
+    <label>10 歲<input type="number" inputmode="numeric" data-k="1" placeholder="例 140"></label>
+    <label>8 歲<input type="number" inputmode="numeric" data-k="2" placeholder="例 128"></label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>樓層快選</h2>
+  <div class="floors" id="floors"></div>
+  <div class="floorhint" id="hint"></div>
+  <ul class="rides" id="list"></ul>
+</section>
+
+<section class="card note">
+  樓層、設施和身高限制參考 <a href="https://deeparrival.com/theme-parks/lotte-world/park-map/" target="_blank" rel="noopener">DeepArrival</a> 整理，可能會調整，以 <a href="https://adventure.lotteworld.com/usage-guide/service/guide-map" target="_blank" rel="noopener">官方園區地圖</a> 和「New 롯데월드 어드벤처」App 為準。地圖上魔幻島的位置是約略標示。打勾和身高只存在這支手機。
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// [中文名, 原名, 最低身高, 備註]
+const F={
+ 'B1':{t:'B1 地下樂園',h:'從 1 樓往下，小朋友設施集中在這層。',r:[
+  ['夢幻船','Dream Boat',90,'未滿 110 cm 要大人陪'],
+  ['狂野溪谷','Wild Valley',110,''],
+  ['狂野叢林','Wild Jungle',110,''],
+  ['狂野之翼','Wild Wing',110,'']]},
+ '1F':{t:'1F 探險世界',h:'正門進來就是 1 樓，中間有花園舞台（表演、遊行經過）。',r:[
+  ['辛巴達歷險','The Adventure of Sindbad',100,'未滿 110 cm 要大人陪'],
+  ['征服者海盜船','The Conquistador',110,''],
+  ['急流泛舟','Flume Ride',110,'會濺濕'],
+  ['旋轉木馬','Camelot Carrousel',0,'']]},
+ '2F':{t:'2F',h:'往戶外魔幻島的通道在 2 樓，冬天出去要穿外套。',r:[
+  ['法國大革命','French Revolution',120,'室內雲霄飛車']]},
+ '3F':{t:'3F',h:'單軌列車可以繞一圈看整個園區，適合先坐來認方位。',r:[
+  ['單軌列車','World Monorail',0,'5 歲以下要大人陪'],
+  ['金剛 X 哥吉拉','Kong X Godzilla: The Ride',100,'東西先放置物櫃']]},
+ '4F':{t:'4F',h:'最高樓層，熱氣球從天花板繞園區。',r:[
+  ['熱氣球','Balloon Ride',0,'5 歲以下要大人陪'],
+  ['法老王的憤怒','Pharaoh\'s Fury',110,''],
+  ['穿越黑暗','Across Dark',110,'']]},
+ 'MI':{t:'魔幻島（戶外）',h:'從 2 樓通道出去，在石村湖上。冬天風大可能暫停，開放就先去。這裡可以用 GPS。',r:[
+  ['亞特蘭提斯','Atlantis',135,'最熱門，先排'],
+  ['Gyro Drop','Gyro Drop',130,'自由落體'],
+  ['Gyro Swing','Gyro Swing',130,''],
+  ['Gyro Spin','Gyro Spin',125,''],
+  ['彗星特快車','Comet Express',120,''],
+  ['Eos Tower','Eos Tower',120,''],
+  ['石頭特快車','Stone Express',90,'未滿 110 cm 要大人陪'],
+  ['恐怖幻想夢','Horror Fantasy Dream',110,'13 歲以上，小孩不能玩']]},
+ 'X':{t:'其他（進園看地圖）',h:'這些設施我沒查到在哪一層，進園用 App 或地圖找。',r:[
+  ['飛行冒險','Flyventure',120,'未滿 140 cm 要大人陪'],
+  ['4D 射擊劇場','4D Shooting Theater',110,''],
+  ['跑跑卡丁車','Kartrider Racing World',130,''],
+  ['碰碰車','Bumper Car',140,'']]}
+};
+const ORDER=['B1','1F','2F','3F','4F','MI','X'];
+const LBL={B1:'B1',"1F":'1F','2F':'2F','3F':'3F','4F':'4F',MI:'魔幻島',X:'其他'};
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('lw-'+k));localStorage.setItem('lw-'+k,JSON.stringify(v))}catch(e){}};
+let cur=ls('floor')||'1F',done=ls('done')||{},kids=ls('kids')||['','',''];
+const KN=['12歲','10歲','8歲'];
+function draw(){
+  const fl=document.getElementById('floors');fl.innerHTML='';
+  ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=LBL[k];if(k===cur)b.className='on';
+    b.onclick=()=>{cur=k;ls('floor',k);draw()};fl.appendChild(b)});
+  const f=F[cur];document.getElementById('hint').innerHTML='<b>'+f.t+'</b>：'+f.h;
+  const ul=document.getElementById('list');ul.innerHTML='';
+  f.r.forEach(r=>{const id=r[1];const li=document.createElement('li');if(done[id])li.className='done';
+    const teen=/13 歲以上/.test(r[3]);
+    const who=kids.map((h,i)=>h?'<span class="'+((+h>=r[2]&&!teen)?'':'no')+'">'+KN[i]+((+h>=r[2]&&!teen)?' 可以':' 不行')+'</span>':'').join('');
+    li.innerHTML='<input type="checkbox"'+(done[id]?' checked':'')+'><div><div class="nm">'+r[0]+'<small>'+r[1]+'</small></div><div class="meta">'+(r[2]?r[2]+' cm 以上':'不限身高')+(r[3]?'・'+r[3]:'')+'</div>'+(who?'<div class="who">'+who+'</div>':'')+'</div>';
+    li.querySelector('input').onchange=e=>{done[id]=e.target.checked;ls('done',done);draw()};ul.appendChild(li)});
+}
+document.querySelectorAll('.kids input').forEach(inp=>{const k=+inp.dataset.k;inp.value=kids[k]||'';
+  inp.oninput=()=>{kids[k]=inp.value;ls('kids',kids);draw()}});
+draw();
+
+// 地圖
+const P={adv:[37.51103,127.09818],mi:[37.5097,127.0997],stn:[37.51330,127.10010]};
+let map,me,acc;
+if(window.L){
+  map=L.map('map',{zoomControl:true}).setView([37.5112,127.0990],16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  const pin=(ll,t)=>L.circleMarker(ll,{radius:9,color:'#fff',weight:2,fillColor:'#8f2f3a',fillOpacity:1}).addTo(map).bindTooltip(t,{permanent:true,direction:'right',offset:[10,0]});
+  pin(P.adv,'室內探險世界');pin(P.mi,'魔幻島（約略）');pin(P.stn,'蠶室站 4 號出口');
+}else{document.getElementById('map').innerHTML='<div class="note" style="padding:20px">地圖要連網才能顯示，樓層快選離線也能用。</div>'}
+const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+let watching=null;
+document.getElementById('gps').onclick=function(){
+  const loc=document.getElementById('loc');
+  if(!navigator.geolocation){loc.textContent='這支手機不支援定位。';return}
+  if(watching!==null){navigator.geolocation.clearWatch(watching);watching=null;this.classList.remove('on');this.textContent='📍 顯示我的位置';return}
+  this.classList.add('on');this.textContent='📍 定位中（再按一下停止）';loc.textContent='定位中…第一次會問要不要允許定位。';
+  watching=navigator.geolocation.watchPosition(p=>{
+    const ll=[p.coords.latitude,p.coords.longitude],a=Math.round(p.coords.accuracy);
+    if(map){if(!me){me=L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1e6fd9',fillOpacity:1}).addTo(map);acc=L.circle(ll,{radius:a,color:'#1e6fd9',weight:1,fillOpacity:.1}).addTo(map);map.setView(ll,18)}else{me.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}}
+    const dm=Math.round(dist(ll,P.mi)),da=Math.round(dist(ll,P.adv));
+    let s='誤差約 '+a+' m。';
+    if(a>60)s+='誤差很大，大概在室內，請改用樓層快選。';
+    else if(dm<120)s+='你在魔幻島附近（戶外）。';
+    else if(da<120)s+='你在室內探險世界附近，看標示確認樓層。';
+    else s+='離魔幻島約 '+dm+' m、室內探險世界約 '+da+' m。';
+    loc.textContent=s;
+  },e=>{loc.textContent=e.code===1?'沒有定位權限：請到手機設定允許這個網站使用位置。':'暫時抓不到位置，室內請用樓層快選。'},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+};
+</script>
+</body>
+</html>
