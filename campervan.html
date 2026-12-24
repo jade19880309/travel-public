@@ -263,6 +263,19 @@ html body .tl.sc .x .tl-hl{display:block;margin:8px 0;padding:9px 11px;backgroun
 .opt-p .card.onsen{margin-top:12px}
 .mvr{margin:0 0 0 38px;padding:7px 0 3px 14px;border-left:2px dashed #c9d3b6;font-size:13px;line-height:1.55;color:#857d6c}
 .mvr::before{content:"↓ ";color:#c9a96b;font-weight:700}
+/* 行程層級（2026-12-24）：名稱＝主層級；第一行說明＝重點；其餘細節（價格、停車、菜單、照片）收進右上角「＋」 */
+html body .tl.sc{position:relative}
+html body .tl.sc .x>b.tl-ttl,html body .tl.sc .x{font-weight:700;color:var(--ink)}
+html body .tl.sc .x .tl-sub{font-weight:400}
+html body .tl.sc .x>.tl-sub.tl-key{font-size:14px;color:#5d564a;margin-top:2px}
+html body details.tl-more{margin:0}
+html body details.tl-more>summary{list-style:none;position:absolute;top:10px;right:0;width:28px;height:28px;border-radius:50%;border:1.5px solid #c9bfa6;background:#fffdf6;color:#7d6a45;font:700 17px/25px Arial,sans-serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body details.tl-more>summary::-webkit-details-marker{display:none}
+html body details.tl-more>summary::after{content:"＋"}
+html body details.tl-more[open]>summary::after{content:"－"}
+html body details.tl-more>.tl-mbody{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(120,100,60,.06)}
+html body details.tl-more .tl-sub{font-size:13px!important;line-height:1.6;color:#7a7263!important;margin-top:3px}
+html body .tl.sc.has-more .x{padding-right:34px}
 </style><link id="theme-forest" rel="stylesheet" href="theme-forest-journal.css"><link id="theme-forest-v2" rel="stylesheet" href="theme-forest-v2.css">
 <script>/* 森林手帳：?theme=classic 恢復原版（v168 復原機制）、?theme=v1 森林手帳第一版（v168）、?theme=forest 改回 V2（記在這支手機） */try{var tq=new URLSearchParams(location.search).get("theme");if(tq==="classic"||tq==="forest"||tq==="v1")localStorage.setItem("theme",tq);var th=localStorage.getItem("theme");if(th==="classic"||th==="v1"){document.getElementById("theme-forest-v2").disabled=true;document.documentElement.classList.remove("fj2")}if(th==="classic"){document.getElementById("theme-forest").disabled=true;document.documentElement.classList.remove("forest-journal");document.head.insertAdjacentHTML("beforeend","<style>.forest-scene,.forest-footer{display:none}</style>")}}catch(e){}</script>
 <script>/* 森林手帳 V2.1：記下開頁當下使用的快取版本（版本提示用） */try{window.FJ2_CV=("caches" in window)&&navigator.serviceWorker&&navigator.serviceWorker.controller?caches.keys():null}catch(e){}</script>
@@ -341,6 +354,15 @@ case 'ov':return `<div class="stats"><div><strong>04</strong><small>${lang==='zh
 case 'mp':return `<h3 style="margin-top:0">${u.ms}</h3><div class="card">${tbl(L.mh,L.mrows)}</div><p class="hint">${L.mnote}</p>${routeMap("mp")}`;
 case 'rv':return `<div class="seg"><button type="button" class="${rvSub==='rv'?'on':''}" onclick="rvSet('rv')">🚐 RV Park</button><button type="button" class="${rvSub==='brew'?'on':''}" onclick="rvSet('brew')">🍶 ${lang==='zh'?'酒藏巡禮':'酒蔵めぐり'}</button></div>`+(rvSub==='brew'?(typeof breweries==='function'?breweries():'<p>Guide unavailable / 資料載入失敗</p>'):`<div class="ph" id="rvp"><span class="tag">RV PARK</span><h2>${L.rvt}</h2></div><p class="hint" style="margin-top:-8px">${L.rvs}</p>${rv(L)}`);
 default:return day(L,u,cur)}}
+function tidy(){const z=lang==='zh';document.querySelectorAll('#m .tl.sc .x').forEach(x=>{if(x.dataset.td)return;x.dataset.td=1;
+ [...x.children].forEach(w=>{if(!w.classList.contains('tl-sub')||!w.querySelector('.tl-sub,.osph,.sa-photo'))return;const h=document.createElement('span');h.className='tl-sub';
+  while(w.firstChild&&!(w.firstChild.nodeType===1&&(w.firstChild.matches('.tl-sub,.osph,.sa-photo,div'))))h.appendChild(w.firstChild);
+  const kids=[...w.childNodes];if(h.textContent.trim())w.before(h);kids.forEach(n=>w.before(n.nodeType===1&&n.matches('.osph,div')&&!n.classList.contains('tl-sub')?(()=>{const t=document.createElement('span');t.className='tl-sub';t.appendChild(n);return t})():n));w.remove()});
+ const subs=[...x.children].filter(e=>e.classList.contains('tl-sub')||e.classList.contains('sa-photo')||e.classList.contains('osph')||e.tagName==='IMG');
+ const isPh=e=>!e.classList.contains('tl-sub')||!!e.querySelector('img,.osph')&&!e.textContent.trim();
+ let key=null;const mv=[];subs.forEach(e=>{if(e.classList.contains('tl-hl'))return;if(!key&&!isPh(e)){key=e;e.classList.add('tl-key');return}mv.push(e)});
+ if(!mv.length)return;const d=document.createElement('details');d.className='tl-more';d.innerHTML=`<summary aria-label="${z?'展開細節':'詳細'}"></summary><div class="tl-mbody"></div>`;
+ d.addEventListener('click',e=>e.stopPropagation());const b=d.lastChild;mv.forEach(e=>b.appendChild(e));x.appendChild(d);x.closest('.tl').classList.add('has-more')})}
 function render(){const L=D[lang],u=U[lang],i=ID.indexOf(cur);document.documentElement.lang=lang=='ja'?'ja':'zh-Hant';document.body.dataset.p=cur;
 $('#ti').textContent=L.title;$('#su').textContent=L.sub;$('#de').textContent=L.desc;
 {const bk=$('.hero .back');if(bk)bk.hidden=lang==='ja';const g=$('#lgb');g.querySelector('b').textContent=lang==='zh'?'あ':'中';g.querySelector('small').textContent=lang==='zh'?'日本語':'中文';$('#upd small').textContent=lang==='zh'?'更新':'更新'}
@@ -349,7 +371,7 @@ const pv=i>0?`<button data-i="${ID[i-1]}"><small>← ${u.prev}</small>${u.tabs[i
 $('#m').innerHTML=panel(L,u)+`<div class="pn">${pv}${nx}</div>`;
 document.querySelectorAll('#m h3').forEach(h=>{const t=h.textContent;const c=(/航班|フライト/.test(t)?'i-plane':/住宿|宿泊|車宿/.test(t)?'i-city':/車輛|車両|露營車|RV|規劃|方針|原則/.test(t)?'i-van':/路線|ルート|里程|距離|行駛/.test(t)?'i-forest':/提醒|注意|行程|スケジュール/.test(t)?'i-port':'');if(c)h.classList.add(c)});
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(b.dataset.i));
-document.querySelectorAll('.map').forEach(mp=>mp.onclick=e=>zmOpen(e.target.dataset.full||e.target.src));vpInit();
+document.querySelectorAll('.map').forEach(mp=>mp.onclick=e=>zmOpen(e.target.dataset.full||e.target.src));vpInit();tidy();
 const on=$('.tabs .on');if(on)$('#tabs').scrollTo({left:on.offsetLeft-$('#tabs').clientWidth/2+on.offsetWidth/2})}
 function go(id){cur=id;try{history.replaceState(null,'','#'+id)}catch(e){}render();scrollTo({top:0,behavior:'smooth'})}
 const ZM={s:1,x:0,y:0,b:1};let zg=null,zt=0;
