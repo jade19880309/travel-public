@@ -28,6 +28,9 @@ button.on,.chip.on{background:#8f2f3a;border-color:#8f2f3a;color:#fff}
 .kids input{font-size:16px;padding:6px 8px;border:1px solid #d9c9b4;border-radius:8px;width:100%}
 a.fm img{width:100%;border-radius:10px;display:block;border:1px solid #efe5d8}
 .nm i.no{font-style:normal;display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;background:#8f2f3a;color:#fff;font-size:12px;margin-right:6px;vertical-align:1px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.cats button{border-radius:10px;padding:8px 2px;font-size:13.5px}
+.nm i.no.f{background:#d63384}.nm i.no.s{background:#6f42c1}
+.app{display:flex;gap:8px;margin-top:8px}.app a{flex:1;text-align:center;background:#8f2f3a;color:#fff;border-radius:10px;padding:9px 4px;font-size:13.5px;text-decoration:none}
 ul.rides{list-style:none;margin:0;padding:0}
 ul.rides li{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid #efe5d8}
 ul.rides li:last-child{border:0}
@@ -57,6 +60,12 @@ ul.rides input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color
 </section>
 
 <section class="card">
+  <h2>即時排隊、表演時間</h2>
+  <div class="note">樂天世界官方 App「New 롯데월드 어드벤처」有即時排隊、表演時間和 AR 導航，介面可以切簡體中文。這頁沒辦法抓即時資料，現場排隊請看 App。</div>
+  <div class="app"><a href="https://apps.apple.com/app/id6744043800" target="_blank" rel="noopener">iPhone 下載</a><a href="https://play.google.com/store/search?q=%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%20%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98&amp;c=apps" target="_blank" rel="noopener">Android 下載</a></div>
+</section>
+
+<section class="card">
   <h2>小孩身高（cm）<span class="cnt">填了會自動標誰能玩</span></h2>
   <div class="kids">
     <label>12 歲<input type="number" inputmode="numeric" data-k="0" placeholder="例 150"></label>
@@ -67,10 +76,11 @@ ul.rides input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color
 
 <section class="card">
   <h2>樓層快選</h2>
+  <div class="cats" id="cats"><button data-c="ride">🎢 遊樂設施</button><button data-c="food">🍴 美食</button><button data-c="shop">🎁 商店體驗</button></div>
   <div class="floors" id="floors"></div>
   <div class="floorhint" id="hint"></div>
   <a class="fm" target="_blank"><img id="fmap" alt="樓層導覽圖" loading="lazy"></a>
-  <div class="note" style="margin:2px 2px 8px">點圖可以放大；設施前面的編號就是圖上的號碼。</div>
+  <div class="note" style="margin:2px 2px 8px">點圖可以放大；編號就是圖上的號碼（設施、美食、商店圖示不同）。</div>
   <ul class="rides" id="list"></ul>
 </section>
 
@@ -129,10 +139,12 @@ const F={
   [40,'石頭特快',110,0,'90～110 cm 要大人陪'],
   [41,'神秘的騎行',110,0,'兒童']]}
 };
+const FOOD={"B1": [[1, "達美樂披薩", "披薩、雞肉、義大利麵"], [2, "楚羅比克", "手工吉拿棒、咖啡、奶昔"], [3, "Lotteria", "漢堡、薯條、雞肉"], [4, "你有油豆腐", "豆皮壽司、烏龍麵、辣炒年糕"], [5, "101號南山炸豬排", "炸豬排、烏龍麵"], [6, "美食世界", "漢堡排、豚骨拉麵、義式冰淇淋"]], "1F": [[7, "School Food", "SPAM 紫菜飯捲、拌飯"], [8, "BHC 炸雞", "雞米花可樂杯"], [9, "聖何塞小吃", "吉拿棒、烤香腸、熱狗"], [10, "爆米花工廠", "爆米花"], [11, "途尚咖啡", "咖啡、冰沙、果汁、馬卡龍"], [12, "冷卻站", "塔可、瑪格麗塔"], [13, "阿拉伯集市", "吉拿棒、烤香腸、熱狗棒"], [14, "奧馬斯喜悅", "奧利奧吉拿棒"], [15, "三個願望", "韓式、中式（美食廣場）"], [16, "Paul Bassett", "冰淇淋拿鐵、咖啡"], [17, "瘋狂迷戀大蒜", "義大利麵、漢堡排、披薩"], [18, "漢堡熊", "手工漢堡、炒年糕（美食廣場）"], [19, "Lotteria", "漢堡、薯條、雞肉"], [20, "麻糬物語", "水果年糕、糖葫蘆"], [21, "熟食店廚師", "核桃蛋糕、冰沙、奶茶"], [22, "巴斯德牛奶棒", "冰淇淋、希臘優格、奶昔"], [23, "雪冰", "雪花冰、吐司、咖啡"]], "2F": [[24, "萊茵樂園水果世界", "吉拿棒、義式冰淇淋"], [25, "Quiznos", "三明治、熱狗（有素食）"], [26, "維也納酥皮捲", "霜淇淋、義式冰淇淋"], [27, "安蒂安妮椒鹽捲餅", "椒鹽捲餅、肉桂棒"], [28, "DeliBON", "薯條、鬆餅、冰沙（有素食）"], [29, "美味的食物", "拉麵、烏龍麵、炸豬排、炒飯"], [30, "Delkys", "烤肉串、熱狗、炸雞"], [31, "貢茶", "奶茶、珍珠奶茶"], [32, "Kimpira", "炒年糕、拉麵"], [33, "上海", "炸醬麵、炒碼麵、糖醋肉"], [34, "優格世界", "優格"], [35, "Rara Cost", "義大利麵、披薩、炸豬排、燉飯"], [36, "布昌製菓", "核桃酥"], [37, "冰工廠", "冰棒"]], "3F": [[38, "M 桌", "炸醬麵、炸豬排、夏威夷肉醬飯"], [39, "巨獸站／泰坦小吃", "義式冰淇淋、霜淇淋"]], "4F": [[40, "方尖碑", "鬆餅、香腸年糕串、珍珠冰淇淋"], [41, "紐約熱狗", "熱狗"], [42, "法老零食", "辣炒年糕、餃子、烤腸"]], "MI": [[41, "莫里斯的歡樂", "草莓糖葫蘆"], [42, "途尚咖啡", "咖啡、冰沙、果汁"], [43, "鬆餅大學", "鬆餅、義式冰淇淋"], [44, "BHC 炸雞", "雞米花可樂杯"], [45, "貢茶", "奶茶、珍珠奶茶"], [46, "海鹽捲冰淇淋", "海鹽捲＋義式冰淇淋"], [47, "湖景 Mad for Garlic", "起司薯條、烤腸"], [48, "糖果城堡", "吉拿棒、炒年糕、薯條"], [49, "BBQ 炸雞", "炸雞、烤雞腿、雞翅"], [50, "School Food", "泡菜炒飯、炒年糕、炸豬排、拉麵"], [51, "冒險島甜品", "點心"]]};
+const SHOP={"B1": [[1, "幻想禮品店", "角色商品、髮帶、包包"], [2, "精靈魔法", "校服租借、特效化妝"], [3, "沙龍貓高級休息室", "禮服租借、遊行演員體驗"]], "1F": [[4, "莎朗貓禮服", "禮服租借、遊行演員體驗"], [5, "洛蒂的大商店", "大型角色商品店"], [6, "Weeny Beeny", "糖果、巧克力、果凍"], [7, "照片街", "主題拍照亭"], [8, "恐怖湯姆", "喪屍恐怖體驗"], [9, "照片處理", "攝影、照片列印、相機租借"], [10, "玩具加", "卡通周邊、玩具、氣球"]], "2F": [[12, "Weeny Beeny", "禮服租借、遊行演員體驗"], [13, "塔羅牌", "塔羅占卜"]], "3F": [[15, "金剛 x 哥吉拉禮品店", "紀念品"], [16, "遊戲村", "電子遊戲廳"]], "4F": [[17, "觀景台遊戲廳", "夾娃娃"], [18, "Hello Kitty", "禮品店"], [19, "法老強遊戲", "大型遊樂廳"]], "MI": [[20, "魔幻城堡寶藏", "紀念品"], [21, "月亮船", "月亮船、UFO 船體驗"], [22, "冒險島周邊店", "周邊商品"]]};
 const ORDER=['B1','1F','2F','3F','4F','MI'];
 const LBL={B1:'B1',"1F":'1F','2F':'2F','3F':'3F','4F':'4F',MI:'魔幻島'};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('lw-'+k));localStorage.setItem('lw-'+k,JSON.stringify(v))}catch(e){}};
-let cur=ls('floor');if(!F[cur])cur='1F';let _=0,done=ls('done')||{},kids=ls('kids')||['','',''];
+let cat=ls('cat')||'ride';let cur=ls('floor');if(!F[cur])cur='1F';let _=0,done=ls('done')||{},kids=ls('kids')||['','',''];
 const KN=['12歲','10歲','8歲'];
 function draw(){
   const fl=document.getElementById('floors');fl.innerHTML='';
@@ -140,6 +152,10 @@ function draw(){
     b.onclick=()=>{cur=k;ls('floor',k);draw()};fl.appendChild(b)});
   const f=F[cur];document.getElementById('hint').innerHTML='<b>'+f.t+'</b>：'+f.h;const im=document.getElementById('fmap');im.src='images/seoul-2027/lotte/'+f.img+'.webp';im.parentNode.href=im.src;
   const ul=document.getElementById('list');ul.innerHTML='';
+  document.querySelectorAll('#cats button').forEach(b=>{b.className=b.dataset.c===cat?'on':'';b.onclick=()=>{cat=b.dataset.c;ls('cat',cat);draw()}});
+  if(cat!=='ride'){const L=(cat==='food'?FOOD:SHOP)[cur]||[];const c=cat==='food'?'f':'s';
+    L.forEach(r=>{const li=document.createElement('li');li.innerHTML='<div><div class="nm"><i class="no '+c+'">'+r[0]+'</i>'+r[1]+'</div><div class="meta">'+r[2]+'</div></div>';ul.appendChild(li)});
+    if(!L.length)ul.innerHTML='<li class="note">這層沒有</li>';return}
   f.r.forEach(r=>{const id='n'+r[0];const li=document.createElement('li');if(done[id])li.className='done';
     const g=(r[4].match(/^(\d+)～\d+ cm 要大人陪/)||[])[1];
     const st=h=>{h=+h;if(r[3]&&h>r[3])return['no','太高'];if(h>=r[2])return['','可以'];if(g&&h>=+g)return['ad','大人陪'];return['no','不行']};
