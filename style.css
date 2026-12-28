@@ -622,3 +622,12 @@ html .tl li .tm:empty{background:none!important;border:0!important}
 #pass .pst tr.hl td{background:#fbeeee;color:#8f2f3a;font-weight:600}
 #pass .pst.pr tr.dg td{background:#faf6ef;color:#8f2f3a;font-weight:700;text-align:left!important;padding-top:8px;border-bottom:1px solid #e6d9c6}
 #pass .pst.pr tr.ch td:first-child{padding-left:16px}
+/* 備案內價格表（同 #pass .pst.pr） */
+.note .pst{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45;margin:6px 0}
+.note .pst th{background:#f3ece1;color:#6b5a48;font-weight:600;text-align:left;padding:6px 4px;white-space:nowrap}
+.note .pst td{padding:6px 4px;border-bottom:1px solid #eee4d6;vertical-align:top}
+.note .pst td:nth-child(n+2),.note .pst th:nth-child(n+2){text-align:right;white-space:nowrap}
+.note .pst td small{display:block;color:#8a7b6b;font-size:11px;font-weight:400}
+.note .pst tr.dg td{background:#faf6ef;color:#8f2f3a;font-weight:700;text-align:left!important;padding-top:8px;border-bottom:1px solid #e6d9c6;white-space:normal}
+.note .pst tr.ch td:first-child{padding-left:12px}
+
